@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحدي المهارات الرقمية: عالمي المتصل وسكراتش (الصف الرابع)</title>
+  <!-- تحميل مكتبة Tailwind CSS للتنسيق المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- تحميل خط القاهرة العربي المناسب للواجهة التعليمية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ضبط الخط الأساسي والاتجاه */
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f8fafc;
+    }
+
+    /* حركات تفاعلية ناعمة */
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .animate-pop {
+      animation: popIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    /* شكل لبنة سكراتش المميزة داخل الأسئلة */
+    .scratch-block {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 10px 10px 10px 4px;
+      font-weight: 800;
+      color: #ffffff;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+      margin: 0 3px;
+      font-size: 0.92em;
+      line-height: 1.5;
+    }
+
+    .scratch-motion { background-color: #4c97ff; }
+    .scratch-looks { background-color: #9966ff; }
+    .scratch-events { background-color: #ffbf00; color: #1e293b; }
+    .scratch-control { background-color: #ffab19; color: #1e293b; }
+    .scratch-operators { background-color: #59c059; }
+    .scratch-sensing { background-color: #5cb1d6; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-sky-50 to-purple-50 text-slate-800 selection:bg-indigo-600 selection:text-white">
+
+  <!-- الحاوية الرئيسية للتطبيق -->
+  <div id="app" class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- الشريط العلوي الثابت للعلامة التعليمية والتحكم بالصوت -->
+    <header class="bg-white/90 backdrop-blur border border-indigo-100 rounded-3xl shadow-sm p-4 sm:px-6 mb-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center text-xl sm:text-2xl shadow-md shrink-0">
+          🎬
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold text-indigo-950 leading-tight">
+            تحدي المهارات الرقمية
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold">
+            عالمي المتصل وسكراتش • الصف الرابع الابتدائي (الفصل الدراسي الأول)
+          </p>
+        </div>
+      </div>
+
+      <!-- زر كتم أو تشغيل المؤثرات الصوتية -->
+      <button
+        id="soundToggleBtn"
+        type="button"
+        aria-label="تبديل المؤثرات الصوتية"
+        class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-indigo-50 hover:bg-indigo-100 active:scale-95 text-indigo-700 font-bold text-xs sm:text-sm border border-indigo-200 transition cursor-pointer shrink-0"
+      >
+        <span id="soundIcon" class="text-lg">🔊</span>
+        <span id="soundLabel" class="hidden sm:inline">الصوت مفعل</span>
+      </button>
+    </header>
+
+    <!-- 1. شاشة البداية وتسجيل بيانات المتعلم -->
+    <section id="startScreen" class="animate-pop">
+      <div class="bg-white rounded-3xl shadow-xl border border-indigo-100 p-6 sm:p-9">
+        <div class="text-center max-w-2xl mx-auto">
+          <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-100 to-indigo-100 text-4xl sm:text-5xl mb-4 shadow-inner animate-float">
+            🚀
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">
+            أهلاً بكِ في تحدي الصف الرابع!
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-7">
+            اختبر معلوماتك في <span class="font-bold text-indigo-600">وحدة عالمي المتصل</span> و<span class="font-bold text-purple-600">وحدة سكراتش</span> (أساسيات سكراتش واستخدام اللبنات البرمجية في سكراتش). يتم خلط الأسئلة والخيارات عشوائياً في كل محاولة!
+          </p>
+
+          <!-- بطاقات المحاور المغطاة -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-8 text-xs font-bold">
+            <div class="bg-blue-50 text-blue-800 border border-blue-200 rounded-2xl p-2.5">
+              🌐 عالمي المتصل
+            </div>
+            <div class="bg-purple-50 text-purple-800 border border-purple-200 rounded-2xl p-2.5">
+              🐱 أساسيات سكراتش
+            </div>
+            <div class="bg-amber-50 text-amber-800 border border-amber-200 rounded-2xl p-2.5">
+              🧩 اللبنات البرمجية في سكراتش
+            </div>
+          </div>
+        </div>
+
+        <!-- نموذج إدخال اسم الطالب/الطالبة والفصل -->
+        <form id="startForm" class="max-w-lg mx-auto space-y-4">
+          <div>
+            <label for="studentName" class="block text-sm font-extrabold text-slate-700 mb-1.5">
+              الاسم <span class="text-rose-500">*</span>
+            </label>
+            <input
+              id="studentName"
+              type="text"
+              placeholder="اكتب اسمك هنا..."
+              class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition text-slate-900 font-semibold text-sm sm:text-base"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="studentClass" class="block text-sm font-extrabold text-slate-700 mb-1.5">
+              الفصل / الشعبة (اختياري)
+            </label>
+            <select
+              id="studentClass"
+              class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition text-slate-900 font-semibold text-sm sm:text-base bg-white"
+            >
+              <option value="">-- اختر الفصل --</option>
+              <option value="رابع / أ">رابع / أ</option>
+              <option value="رابع / ب">رابع / ب</option>
+              <option value="رابع / ج">رابع / ج</option>
+              <option value="رابع / د">رابع / د</option>
+            </select>
+          </div>
+
+          <!-- رسالة تنبيه داخلية بدلاً من alert -->
+          <div id="startError" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-sm font-bold px-4 py-3 rounded-2xl">
+            يرجى إدخال الاسم قبل بدء التحدي.
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 active:scale-[0.99] text-white font-black text-base sm:text-lg shadow-lg shadow-indigo-200 transition cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>ابدأ التحدي الآن (30 سؤالاً)</span>
+            <span>⚡</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. شاشة الأسئلة والتفاعل -->
+    <section id="quizScreen" class="hidden space-y-5 animate-pop">
+      <!-- شريط معلومات المتسابق والتقدم والدرجة -->
+      <div class="bg-white rounded-3xl shadow-md border border-indigo-100 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-700">
+            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">
+              🎒 <span id="displayStudentName"></span>
+            </span>
+            <span id="displayStudentClass" class="hidden bg-slate-100 text-slate-700 px-3 py-1 rounded-full"></span>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-black">
+            <span id="questionCounter" class="bg-slate-100 text-slate-800 px-3 py-1.5 rounded-xl">
+              السؤال 1 من 30
+            </span>
+            <span class="bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-xl">
+              ⭐ النقاط: <span id="scoreCounter">0</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- شريط التقدم -->
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full transition-all duration-500" style="width: 3.33%;"></div>
+        </div>
+      </div>
+
+      <!-- بطاقة السؤال الحالية -->
+      <div class="bg-white rounded-3xl shadow-xl border border-indigo-100 p-5 sm:p-8">
+        <!-- وسم الوحدة / المحور -->
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span id="topicBadge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-purple-100 text-purple-800">
+            محور السؤال
+          </span>
+          <span class="text-xs font-bold text-slate-400">درجة واحدة</span>
+        </div>
+
+        <!-- نص السؤال -->
+        <h3 id="questionText" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-relaxed mb-6"></h3>
+
+        <!-- خيارات الإجابة (يتم توليدها وخلطها عشوائياً) -->
+        <div id="optionsContainer" class="grid grid-cols-1 gap-3 sm:gap-3.5"></div>
+
+        <!-- صندوق التغذية الراجعة الفورية -->
+        <div id="feedbackBox" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 animate-pop">
+          <div class="flex items-start gap-3">
+            <span id="feedbackIcon" class="text-2xl leading-none mt-0.5">✅</span>
+            <div class="flex-1">
+              <p id="feedbackTitle" class="font-black text-base sm:text-lg mb-1"></p>
+              <p id="feedbackExplanation" class="text-xs sm:text-sm font-semibold leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- زر الانتقال للسؤال التالي أو إنهاء الاختبار -->
+        <div class="mt-7 flex justify-end">
+          <button
+            id="nextBtn"
+            type="button"
+            disabled
+            class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-black text-sm sm:text-base shadow-md transition cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span id="nextBtnText">السؤال التالي</span>
+            <span>⬅️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. شاشة النتيجة النهائية وملخص الإجابات -->
+    <section id="resultScreen" class="hidden space-y-6 animate-pop">
+      <div class="bg-white rounded-3xl shadow-xl border border-indigo-100 p-6 sm:p-9 text-center">
+        <div id="resultEmoji" class="text-6xl mb-3 animate-float">🏅</div>
+        <div class="inline-block bg-indigo-50 text-indigo-700 border border-indigo-200 px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold mb-3">
+          ملخص نتيجة التحدي
+        </div>
+        <h2 id="resultHeading" class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+          أحسنت!
+        </h2>
+        <p id="resultStudentMeta" class="text-sm sm:text-base font-bold text-slate-500 mb-6"></p>
+
+        <!-- بطاقة الدرجة والتقدير -->
+        <div class="max-w-md mx-auto bg-gradient-to-br from-indigo-600 to-purple-700 text-white rounded-3xl p-6 shadow-lg mb-7">
+          <p class="text-xs sm:text-sm font-bold text-indigo-100 mb-1">النتيجة النهائية</p>
+          <p id="finalScoreDisplay" class="text-4xl sm:text-5xl font-black mb-2">0 / 30</p>
+          <p id="finalPercentageDisplay" class="text-sm font-extrabold bg-white/15 inline-block px-3.5 py-1 rounded-full mb-3">
+            النسبة: 0%
+          </p>
+          <div>
+            <span id="gradeBadge" class="inline-block bg-amber-300 text-slate-900 font-black text-sm sm:text-base px-4 py-1.5 rounded-2xl shadow">
+              التقدير
+            </span>
+          </div>
+        </div>
+
+        <!-- أزرار إعادة المحاولة -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            id="retrySameStudentBtn"
+            type="button"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm sm:text-base shadow-md transition cursor-pointer"
+          >
+            🔄 إعادة الاختبار بترتيب جديد
+          </button>
+          <button
+            id="changeStudentBtn"
+            type="button"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm sm:text-base transition cursor-pointer"
+          >
+            🎒 تغيير الاسم
+          </button>
+        </div>
+      </div>
+
+      <!-- مراجعة تفصيلية لجميع الأسئلة -->
+      <div class="bg-white rounded-3xl shadow-lg border border-indigo-100 p-5 sm:p-8">
+        <h3 class="text-lg sm:text-xl font-black text-slate-900 mb-4 flex items-center gap-2">
+          <span>📋</span>
+          <span>مراجعة الإجابات والحلول</span>
+        </h3>
+        <div id="reviewList" class="space-y-3.5"></div>
+      </div>
+    </section>
+
+    <!-- تذييل بسيط -->
+    <footer class="mt-8 text-center text-xs sm:text-sm text-slate-500 font-semibold">
+      منهج المهارات الرقمية • الصف الرابع الابتدائي (الفصل الدراسي الأول)
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. بنك الأسئلة (30 سؤالاً من الوحدة 3 كاملة: عالمي المتصل، والوحدة 4: أساسيات سكراتش واستخدام اللبنات البرمجية في سكراتش)
+    // =========================================================================
+    const QUESTIONS_BANK = [
+      // --- الوحدة الثالثة كاملة: عالمي المتصل (12 سؤالاً - بدون بريد إلكتروني) ---
+      {
+        id: 1,
+        topic: "الوحدة 3: عالمي المتصل",
+        question: "كيف يصف درس (الموقع الإلكتروني) شبكة الإنترنت في الكتاب؟",
+        options: [
+          "أقرب ما يكون إلى مكتبة ضخمة يسهل الوصول إليها وبتكلفة بسيطة لزيارة المواقع والبحث عن المعلومات بسرعة عالية",
+          "برنامج لكتابة النصوص وتنسيق الفقرات داخل جهاز الحاسب فقط",
+          "جهاز لطباعة المستندات الورقية دون اتصال بأي شبكة",
+          "لوحة مفاتيح خاصة بكتابة الأرقام فقط"
+        ],
+        answerIndex: 0,
+        explanation: "يصف الكتاب الإنترنت بأنها أقرب ما تكون إلى مكتبة ضخمة يسهل الوصول إليها وبتكلفة بسيطة لزيارة المواقع والبحث عن المعلومات بسرعة."
+      },
+      {
+        id: 2,
+        topic: "الوحدة 3: عالمي المتصل",
+        question: "ماذا يُسمى البرنامج الذي نستخدمه لفتح ومشاهدة الصفحات الإلكترونية على الإنترنت؟",
+        options: [
+          "متصفح المواقع الإلكترونية (Web Browser)",
+          "شريط التمرير (Scroll Bar)",
+          "لوحة اللبنات البرمجية",
+          "العلم الأخضر"
+        ],
+        answerIndex: 0,
+        explanation: "متصفح المواقع الإلكترونية هو البرنامج الذي نستخدمه لفتح ومشاهدة الصفحات الإلكترونية، مثل مايكروسوفت إيدج وجوجل كروم."
+      },
+      {
+        id: 3,
+        topic: "الوحدة 3: عالمي المتصل",
+        question: "أي من البرامج التالية ذُكر في الكتاب كأحد أمثلة متصفحات المواقع الإلكترونية؟",
+        options: [
+          "مايكروسوفت إيدج (Microsoft Edge)",
+          "سكراتش (Scratch)",
+          "الرسام (Paint)",
+          "المفكرة (Notepad)"
+        ],
+        answerIndex: 0,
+        explanation: "من أمثلة المتصفحات الواردة في الدرس الأول: مايكروسوفت إيدج، وجوجل كروم، وأوبرا، وسفاري، وموزيلا فايرفوكس."
+      },
+      {
+        id: 4,
+        topic: "الوحدة 3: عالمي المتصل",
+        question: "أين نكتب عنوان الموقع الإلكتروني الذي نريد فتحه عند زيارة موقع إلكتروني؟",
+        options: [
+          "في شريط العنوان (Address Bar) ثم نضغط Enter",
+          "في شريط التمرير السفلي فقط",
+          "في زر الإيقاف الأحمر",
+          "في قائمة الأصوات"
+        ],
+        answerIndex: 0,
+        explanation: "لفتح موقع إلكتروني، نكتب عنوانه في شريط العنوان (Address Bar) ثم نضغط على مفتاح Enter."
+      },
+      {
+        id: 5,
+        topic: "الوحدة 3: عالمي المتصل",
+        question: "كيف يمكن عرض بقية محتويات الصفحة الإلكترونية للأعلى وللأسفل؟",
+        options: [
+          "باستخدام شريط التمرير",
+          "بالضغط على زر الرجوع (Back)",
+          "بفتح علامة تبويب جديدة",
+          "بتغيير لغة المتصفح"
+        ],
+        answerIndex: 0,
+        explanation: "يمكن عرض محتويات الصفحة بالتمرير إلى أعلى وأسفل باستخدام شريط التمرير."
+      },
+      {
+        id: 6,
+        topic: "الوحدة 3: عالمي المتصل",
+        question: "ماذا يحدث عندما نضع مؤشر الفأرة على (ارتباط تشعبي) في صفحة إلكترونية؟",
+        options: [
+          "يتغير السهم إلى يد صغيرة تشير إلى الارتباط، وعند الضغط عليه يتم الانتقال إلى صفحة مرتبطة",
+          "ينغلق المتصفح تلقائياً",
+          "يختفي شريط العنوان نهائياً",
+          "يتحول النص إلى صورة ثابتة لا يمكن النقر عليها"
+        ],
+        answerIndex: 0,
+        explanation: "عند وضع المؤشر على ارتباط تشعبي يتغير السهم إلى يد صغيرة، والضغط عليه ينقلنا إلى صفحات أخرى مرتبطة."
+      },
+      {
+        id: 7,
+        topic: "الوحدة 3: عالمي المتصل",
+        question: "ما وظيفة زر (التحديث - Refresh) في أدوات المتصفح؟",
+        options: [
+          "إعادة تحميل الصفحة الحالية",
+          "الانتقال إلى الصفحة السابقة",
+          "إلغاء تحميل الصفحة",
+          "الانتقال إلى الصفحة الرئيسة للمتصفح"
+        ],
+        answerIndex: 0,
+        explanation: "يُستخدم زر التحديث (Refresh) لإعادة تحميل الصفحة."
+      },
+      {
+        id: 8,
+        topic: "الوحدة 3: عالمي المتصل",
+        question: "ما وظيفة زر (علامة تبويب جديدة - New Tab) في المتصفح؟",
+        options: [
+          "عرض أكثر من صفحة في نافذة واحدة",
+          "إغلاق النافذة بالكامل",
+          "حذف عنوان الموقع من شريط العنوان",
+          "طباعة الصفحة الحالية"
+        ],
+        answerIndex: 0,
+        explanation: "تُستخدم علامة تبويب جديدة (New Tab) لعرض أكثر من صفحة في نافذة واحدة."
+      },
+      {
+        id: 9,
+        topic: "الوحدة 3: عالمي المتصل",
+        question: "ما اسم محرك البحث الذي ورد في خطوات البحث في الإنترنت في الكتاب؟",
+        options: [
+          "بينج (Bing) وجوجل (Google)",
+          "مايكروسوفت إيدج فقط",
+          "سكراتش",
+          "سفاري"
+        ],
+        answerIndex: 0,
+        explanation: "يذكر الكتاب استخدام محركات البحث لإيجاد ما تبحث عنه مثل بينج (Bing) وجوجل (Google)."
+      },
+      {
+        id: 10,
+        topic: "الوحدة 3: عالمي المتصل",
+        question: "أين نجد (المعلومات الموثوقة) بحسب درس مصادر المعلومات؟",
+        options: [
+          "في مواقع رسمية ومعتمدة مثل المدارس والشركات والوزارات الحكومية والمكتبات",
+          "في كل موقع عام يكتب فيه أي شخص دون التحقق من صحته",
+          "في المواقع القديمة التي لم يتم تحديثها أبداً",
+          "في الروابط المجهولة غير المعروفة"
+        ],
+        answerIndex: 0,
+        explanation: "المعلومات الموثوقة توجد في مواقع رسمية ومعتمدة كالمدارس والشركات والوزارات الحكومية والمكتبات."
+      },
+      {
+        id: 11,
+        topic: "الوحدة 3: عالمي المتصل",
+        question: "ما الذي ينصح الكتاب بالاهتمام به عند البحث عبر الإنترنت في درس مصادر المعلومات؟",
+        options: [
+          "البحث في المواقع ذات العناوين الموثوقة والتحقق من تاريخ تحديث المعلومات لأننا نحتاج إلى معلومات حديثة",
+          "تصديق كل ما يُنشر في المواقع العامة دون تفكير أو سؤال من نثق بهم",
+          "تجاهل تاريخ تحديث المعلومات نهائياً",
+          "فتح أي رابط يظهر أمامنا دون التحقق من مصدره"
+        ],
+        answerIndex: 0,
+        explanation: "يؤكد الكتاب على البحث في مواقع موثوقة والتحقق من تاريخ تحديث المعلومات والتفكير في مدى صحتها وسؤال من نثق بهم."
+      },
+      {
+        id: 12,
+        topic: "الوحدة 3: عالمي المتصل",
+        question: "ماذا يُقصد بـ (التنمر الإلكتروني) كما ورد في وحدة عالمي المتصل؟",
+        options: [
+          "أفعال تستخدم تقنيات المعلومات والاتصالات لدعم سلوك متعمد ومتكرر وعدائي بقصد إيذاء شخص آخر أو أشخاص آخرين",
+          "البحث في محرك البحث عن معلومات مشروع مدرسي",
+          "الضغط على زر الرجوع للعودة إلى الصفحة السابقة",
+          "تغيير خلفية المنصة في برنامج سكراتش"
+        ],
+        answerIndex: 0,
+        explanation: "التنمر الإلكتروني هو استخدام تقنيات المعلومات والاتصالات في سلوك متعمد ومتكرر وعدائي بقصد إيذاء شخص آخر أو آخرين."
+      },
+
+      // --- الوحدة الرابعة - أساسيات سكراتش (9 أسئلة) ---
+      {
+        id: 13,
+        topic: "الوحدة 4: أساسيات سكراتش",
+        question: "ما هي لغة البرمجة (سكراتش - Scratch) بحسب الكتاب؟",
+        options: [
+          "لغة برمجية مصممة لتجعل البرمجة سهلة للغاية وممتعة للمبتدئين عبر تركيب اللبنات البرمجية",
+          "برنامج لكتابة الرسائل الإلكترونية فقط",
+          "متصفح لفتح مواقع الإنترنت",
+          "جهاز لتوصيل الشبكات"
+        ],
+        answerIndex: 0,
+        explanation: "سكراتش لغة برمجية مصممة لجعل البرمجة سهلة وممتعة للمبتدئين بتركيب اللبنات البرمجية."
+      },
+      {
+        id: 14,
+        topic: "الوحدة 4: أساسيات سكراتش",
+        question: "كيف يشبّه الكتاب العلاقة بين (الكائنات) و(المنصة) في سكراتش؟",
+        options: [
+          "يمكن اعتبار الكائنات كالممثلين، والمنصة كمشهد إجراء المسرحية",
+          "يمكن اعتبار المنصة كالممثلين، والكائنات كشريط التمرير",
+          "الكائنات هي شريط العنوان، والمنصة هي محرك البحث",
+          "لا توجد علاقة بين الكائنات والمنصة"
+        ],
+        answerIndex: 0,
+        explanation: "في الكتاب: يمكن اعتبار الكائنات كالممثلين، والمنصة كمشهد إجراء المسرحية."
+      },
+      {
+        id: 15,
+        topic: "الوحدة 4: أساسيات سكراتش",
+        question: "ما هو الكائن الافتراضي الذي يظهر في مشروع سكراتش؟",
+        options: [
+          "القط",
+          "السيارة",
+          "الكرة",
+          "الشجرة"
+        ],
+        answerIndex: 0,
+        explanation: "يُعد القط بمثابة الكائن الافتراضي في برنامج سكراتش."
+      },
+      {
+        id: 16,
+        topic: "الوحدة 4: أساسيات سكراتش",
+        question: "ما هي (منطقة البرمجة) في واجهة برنامج سكراتش؟",
+        options: [
+          "المنطقة التي تستطيع إضافة وسحب اللبنات البرمجية فيها وربطها لتكوين المقطع البرمجي",
+          "المساحة التي تُعرض فيها خلفية المشروع فقط",
+          "قائمة عناوين المواقع الإلكترونية",
+          "زر إيقاف تحميل الصفحة في المتصفح"
+        ],
+        answerIndex: 0,
+        explanation: "منطقة البرمجة هي المنطقة التي نسحب إليها اللبنات البرمجية ونركبها لتكوين البرنامج."
+      },
+      {
+        id: 17,
+        topic: "الوحدة 4: أساسيات سكراتش",
+        question: "ما وظيفة زر (العلم الأخضر) في برنامج سكراتش؟",
+        options: [
+          "يبدأ عمل المقاطع البرمجية وتشغيل المشروع",
+          "يوقف عمل جميع المقاطع البرمجية",
+          "يعرض المنصة بكامل الشاشة",
+          "يحذف الكائن من المشروع"
+        ],
+        answerIndex: 0,
+        explanation: "يُستخدم العلم الأخضر لبدء تشغيل وتنفيذ المقاطع البرمجية."
+      },
+      {
+        id: 18,
+        topic: "الوحدة 4: أساسيات سكراتش",
+        question: "ما وظيفة زر (إشارة الإيقاف الحمراء) في برنامج سكراتش؟",
+        options: [
+          "توقف عمل جميع المقاطع البرمجية لجميع الكائنات",
+          "تبدأ تشغيل المقطع البرمجي من جديد",
+          "تفتح مكتبة صور الخلفية",
+          "تُغير لغة البرنامج"
+        ],
+        answerIndex: 0,
+        explanation: "تُستخدم إشارة الإيقاف الحمراء لإيقاف عمل جميع المقاطع البرمجية لجميع الكائنات."
+      },
+      {
+        id: 19,
+        topic: "الوحدة 4: أساسيات سكراتش",
+        question: "كيف يمكنك تغيير موقع الكائن على المنصة في سكراتش؟",
+        options: [
+          "بالضغط على الكائن وسحبه وإفلاته إلى أي موقع على المنصة",
+          "بالضغط على زر التحديث في المتصفح",
+          "بكتابة عنوان الموقع في شريط العنوان",
+          "بإغلاق نافذة البرنامج"
+        ],
+        answerIndex: 0,
+        explanation: "يمكن تغيير موقع الكائن على المنصة عبر الضغط عليه وسحبه وإفلاته في الموقع المطلوب."
+      },
+      {
+        id: 20,
+        topic: "الوحدة 4: أساسيات سكراتش",
+        question: "كيف يمكن تغيير أو إضافة خلفية جديدة للمنصة في سكراتش؟",
+        options: [
+          "بالضغط على اختيار خلفية واختيار خلفية من مكتبة صور الخلفية",
+          "بالضغط على إشارة الإيقاف الحمراء",
+          "بفتح محرك البحث بينج",
+          "بحذف شريط الأدوات"
+        ],
+        answerIndex: 0,
+        explanation: "نُغير أو نُضيف خلفية المنصة عبر الضغط على اختيار خلفية واختيار صورة من مكتبة صور الخلفية."
+      },
+      {
+        id: 21,
+        topic: "الوحدة 4: أساسيات سكراتش",
+        question: "ماذا يتيح شريط الأدوات أعلى نافذة برنامج سكراتش بحسب الكتاب؟",
+        options: [
+          "الوصول إلى قائمة ملف وقائمة تحرير وزر تغيير اللغة لاختيار اللغة المفضلة",
+          "التنقل بين الصفحات المرتبطة في الإنترنت فقط",
+          "التحقق من تاريخ تحديث مواقع الويب",
+          "إيقاف تحميل صفحة الإنترنت"
+        ],
+        answerIndex: 0,
+        explanation: "يحتوي شريط الأدوات في سكراتش على قائمة ملف وقائمة تحرير وزر تغيير اللغة."
+      },
+
+      // --- الوحدة الرابعة - استخدام اللبنات البرمجية في سكراتش (9 أسئلة) ---
+      {
+        id: 22,
+        topic: "الوحدة 4: استخدام اللبنات البرمجية في سكراتش",
+        question: "ماذا يُطلق على الأوامر في برنامج سكراتش؟",
+        options: [
+          "اللبنات البرمجية، وهي أشكال متصلة بعضها ببعض كقطعة أحجية",
+          "الارتباطات التشعبية",
+          "المتصفحات",
+          "شرائط التمرير"
+        ],
+        answerIndex: 0,
+        explanation: "تُسمى الأوامر في سكراتش (لبنات برمجية) وتتركب معاً كقطعة أحجية."
+      },
+      {
+        id: 23,
+        topic: "الوحدة 4: استخدام اللبنات البرمجية في سكراتش",
+        question: "كم عدد الفئات الرئيسة للبنات في لوحة اللبنات البرمجية بحسب درس استخدام اللبنات البرمجية؟",
+        options: [
+          "9 فئات رئيسة يكون لكل فئة لون معين ومهام محددة",
+          "فئتان فقط",
+          "3 فئات فقط",
+          "20 فئة ثابتة لا يمكن إضافة ملحقات لها"
+        ],
+        answerIndex: 0,
+        explanation: "توجد في لوحة اللبنات 9 فئات رئيسة لكل منها لون معين ومهام محددة، ويمكن إضافة ملحقات إضافية."
+      },
+      {
+        id: 24,
+        topic: "الوحدة 4: استخدام اللبنات البرمجية في سكراتش",
+        question: 'ما وظيفة لبنة <span class="scratch-block scratch-motion">تحرك (10) خطوة</span> من فئة الحركة؟',
+        options: [
+          "تحريك الكائن بمقدار 10 خطوات في اتجاهه الحالي",
+          "تغيير خلفية المنصة إلى مكتبة الصور",
+          "إيقاف عمل جميع المقاطع البرمجية",
+          "فتح علامة تبويب جديدة"
+        ],
+        answerIndex: 0,
+        explanation: "تُحرك لبنة (تحرك 10 خطوة) الكائن للأمام بمقدار العدد المحدد من الخطوات."
+      },
+      {
+        id: 25,
+        topic: "الوحدة 4: استخدام اللبنات البرمجية في سكراتش",
+        question: 'ما فائدة لبنات فئة <span class="scratch-block scratch-events">الأحداث (Events)</span> في سكراتش؟',
+        options: [
+          "تتحكم في موعد حدوث الأشياء وتُستخدم لبدء تشغيل المشروع والمقاطع البرمجية",
+          "تُستخدم فقط لتغيير لغة شريط الأدوات",
+          "تُستخدم لعرض المعلومات في شريط العنوان",
+          "تُستخدم للبحث في محرك بينج"
+        ],
+        answerIndex: 0,
+        explanation: "تتحكم لبنات الأحداث في موعد حدوث الأشياء وتُستخدم لبدء تشغيل المشروع."
+      },
+      {
+        id: 26,
+        topic: "الوحدة 4: استخدام اللبنات البرمجية في سكراتش",
+        question: 'ماذا تفعل لبنة <span class="scratch-block scratch-looks">تغيير مظهر الكائن</span> من فئة الهيئة (المظاهر)؟',
+        options: [
+          "تُغير مظهر الكائن على المنصة",
+          "تحذف الكائن من مكتبة الكائنات نهائياً",
+          "تُغلق برنامج سكراتش",
+          "تُعيد تحميل صفحة الويب"
+        ],
+        answerIndex: 0,
+        explanation: "تُغير لبنات فئة الهيئة مظهر الكائن وشكل عرضه على المنصة."
+      },
+      {
+        id: 27,
+        topic: "الوحدة 4: استخدام اللبنات البرمجية في سكراتش",
+        question: "من أين نصل إلى الأوامر واللبنات البرمجية لنسحبها إلى منطقة البرمجة؟",
+        options: [
+          "من لوحة اللبنات عبر علامة تبويب المقاطع البرمجية",
+          "من شريط العنوان في متصفح الإنترنت",
+          "من شريط التمرير في صفحة الويب",
+          "من زر الإيقاف الأحمر"
+        ],
+        answerIndex: 0,
+        explanation: "نصل إلى اللبنات من لوحة اللبنات في علامة تبويب المقاطع البرمجية ونسحبها ونفلتها في منطقة البرمجة."
+      },
+      {
+        id: 28,
+        topic: "الوحدة 4: استخدام اللبنات البرمجية في سكراتش",
+        question: 'ما وظيفة لبنة <span class="scratch-block scratch-motion">استدر (15) درجة</span> من فئة الحركة؟',
+        options: [
+          "استدارة الكائن بمقدار 15 درجة في الاتجاه المحدد",
+          "إيقاف البرنامج نهائياً",
+          "إضافة خلفية جديدة للمنصة",
+          "الانتقال إلى الصفحة السابقة في المتصفح"
+        ],
+        answerIndex: 0,
+        explanation: "تُستخدم لبنة الاستدارة لتدوير الكائن بالزاوية المحددة بالدرجات."
+      },
+      {
+        id: 29,
+        topic: "الوحدة 4: استخدام اللبنات البرمجية في سكراتش",
+        question: 'ماذا تفعل لبنة <span class="scratch-block scratch-motion">اذهب إلى موضع عشوائي</span> من فئة الحركة؟',
+        options: [
+          "نقل الكائن إلى موضع عشوائي على المنصة",
+          "حذف جميع اللبنات من منطقة البرمجة",
+          "تغيير اسم المستخدم في المتصفح",
+          "فتح موقع إلكتروني جديد"
+        ],
+        answerIndex: 0,
+        explanation: "تنقل لبنة (اذهب إلى موضع عشوائي) الكائن إلى موقع عشوائي على المنصة."
+      },
+      {
+        id: 30,
+        topic: "الوحدة 4: استخدام اللبنات البرمجية في سكراتش",
+        question: "لماذا نربط اللبنات البرمجية متصلة ببعضها في منطقة البرمجة؟",
+        options: [
+          "لتكوين مقطع برمجي متسلسل ينفذ الأوامر المطلوبة على الكائن عند تشغيل المشروع",
+          "لتلوين المتصفح فقط دون تنفيذ أي أوامر",
+          "لحذف الملفات من جهاز الحاسب",
+          "لزيادة عدد علامات التبويب في المتصفح"
+        ],
+        answerIndex: 0,
+        explanation: "نركب اللبنات ونربطها معاً في منطقة البرمجة لتكوين مقطع برمجي ينفذ الأوامر المطلوبة عند بدء التشغيل."
+      }
+    ];
+
+    // =========================================================================
+    // 2. نظام المؤثرات الصوتية التفاعلية عبر Web Audio API
+    // =========================================================================
+    class SoundEffects {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            this.ctx = new AudioContextClass();
+          }
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      playTone(freq, duration, type = "sine", delay = 0, gainValue = 0.14) {
+        if (!this.enabled) return;
+        this.ensureContext();
+        if (!this.ctx) return;
+
+        try {
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(gainValue, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (err) {
+          // تجاهل أخطاء الصوت في المتصفحات المقيدة
+        }
+      }
+
+      click() {
+        this.playTone(520, 0.08, "triangle", 0, 0.09);
+      }
+
+      correct() {
+        this.playTone(523.25, 0.12, "triangle", 0, 0.14);
+        this.playTone(659.25, 0.12, "triangle", 0.1, 0.14);
+        this.playTone(783.99, 0.22, "triangle", 0.2, 0.16);
+      }
+
+      wrong() {
+        this.playTone(311.13, 0.16, "sawtooth", 0, 0.09);
+        this.playTone(233.08, 0.24, "sawtooth", 0.14, 0.09);
+      }
+
+      finish() {
+        this.playTone(523.25, 0.13, "triangle", 0, 0.14);
+        this.playTone(659.25, 0.13, "triangle", 0.12, 0.14);
+        this.playTone(783.99, 0.13, "triangle", 0.24, 0.14);
+        this.playTone(1046.5, 0.32, "triangle", 0.36, 0.16);
+      }
+    }
+
+    const soundFX = new SoundEffects();
+
+    // =========================================================================
+    // 3. حالة اللعبة وإدارة الشاشات
+    // =========================================================================
+    const state = {
+      studentName: "",
+      studentClass: "",
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      answered: false,
+      history: []
+    };
+
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareShuffledQuestions() {
+      return shuffleArray(QUESTIONS_BANK).map((q) => {
+        const indexedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answerIndex
+        }));
+        const shuffledOptions = shuffleArray(indexedOptions);
+        const correctText = q.options[q.answerIndex];
+
+        return {
+          id: q.id,
+          topic: q.topic,
+          question: q.question,
+          options: shuffledOptions,
+          correctText
+        };
+      });
+    }
+
+    // عناصر الواجهة
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+
+    const startForm = document.getElementById("startForm");
+    const studentNameInput = document.getElementById("studentName");
+    const studentClassInput = document.getElementById("studentClass");
+    const startError = document.getElementById("startError");
+
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const soundIcon = document.getElementById("soundIcon");
+    const soundLabel = document.getElementById("soundLabel");
+
+    const displayStudentName = document.getElementById("displayStudentName");
+    const displayStudentClass = document.getElementById("displayStudentClass");
+    const questionCounter = document.getElementById("questionCounter");
+    const scoreCounter = document.getElementById("scoreCounter");
+    const progressBar = document.getElementById("progressBar");
+    const topicBadge = document.getElementById("topicBadge");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackIcon = document.getElementById("feedbackIcon");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackExplanation = document.getElementById("feedbackExplanation");
+
+    const nextBtn = document.getElementById("nextBtn");
+    const nextBtnText = document.getElementById("nextBtnText");
+
+    const retrySameStudentBtn = document.getElementById("retrySameStudentBtn");
+    const changeStudentBtn = document.getElementById("changeStudentBtn");
+    const reviewList = document.getElementById("reviewList");
+
+    soundToggleBtn.addEventListener("click", () => {
+      soundFX.enabled = !soundFX.enabled;
+      if (soundFX.enabled) {
+        soundIcon.textContent = "🔊";
+        soundLabel.textContent = "الصوت مفعل";
+        soundFX.click();
+      } else {
+        soundIcon.textContent = "🔇";
+        soundLabel.textContent = "الصوت مكتوم";
+      }
+    });
+
+    startForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = studentNameInput.value.trim();
+      if (!nameVal) {
+        startError.classList.remove("hidden");
+        studentNameInput.focus();
+        return;
+      }
+
+      startError.classList.add("hidden");
+      state.studentName = nameVal;
+      state.studentClass = studentClassInput.value.trim();
+      soundFX.click();
+      startQuiz();
+    });
+
+    function startQuiz() {
+      state.questions = prepareShuffledQuestions();
+      state.currentIndex = 0;
+      state.score = 0;
+      state.answered = false;
+      state.history = [];
+
+      displayStudentName.textContent = state.studentName;
+      if (state.studentClass) {
+        displayStudentClass.textContent = `الفصل: ${state.studentClass}`;
+        displayStudentClass.classList.remove("hidden");
+      } else {
+        displayStudentClass.classList.add("hidden");
+      }
+
+      scoreCounter.textContent = "0";
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const total = state.questions.length;
+      const currentQ = state.questions[state.currentIndex];
+      state.answered = false;
+
+      questionCounter.textContent = `السؤال ${state.currentIndex + 1} من ${total}`;
+      const progressPercent = ((state.currentIndex + 1) / total) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+
+      topicBadge.textContent = currentQ.topic;
+      questionText.innerHTML = currentQ.question;
+
+      feedbackBox.classList.add("hidden");
+      nextBtn.disabled = true;
+      nextBtnText.textContent = state.currentIndex === total - 1 ? "عرض النتيجة النهائية" : "السؤال التالي";
+
+      optionsContainer.innerHTML = "";
+      const letters = ["أ", "ب", "ج", "د"];
+
+      currentQ.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className =
+          "option-btn w-full text-right p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:bg-indigo-50/70 hover:border-indigo-300 active:scale-[0.99] transition flex items-center gap-3.5 cursor-pointer";
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-indigo-700 font-black flex items-center justify-center shrink-0 shadow-xs">
+            ${letters[idx] || idx + 1}
+          </span>
+          <span class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed flex-1">${opt.text}</span>
+        `;
+
+        btn.addEventListener("click", () => handleAnswerSelection(btn, opt, currentQ));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleAnswerSelection(selectedBtn, selectedOpt, currentQ) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const allOptionBtns = optionsContainer.querySelectorAll(".option-btn");
+      allOptionBtns.forEach((btn) => {
+        btn.disabled = true;
+        btn.classList.remove("hover:bg-indigo-50/70", "hover:border-indigo-300", "cursor-pointer");
+        btn.classList.add("cursor-default");
+      });
+
+      const isCorrect = selectedOpt.isCorrect;
+
+      allOptionBtns.forEach((btn, idx) => {
+        const optData = currentQ.options[idx];
+        if (optData.isCorrect) {
+          btn.classList.remove("border-slate-200", "bg-slate-50/70");
+          btn.classList.add("border-emerald-500", "bg-emerald-50");
+          const badge = btn.querySelector("span:first-child");
+          if (badge) {
+            badge.className = "w-9 h-9 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center shrink-0";
+          }
+        }
+      });
+
+      if (isCorrect) {
+        state.score += 1;
+        scoreCounter.textContent = String(state.score);
+        soundFX.correct();
+      } else {
+        selectedBtn.classList.remove("border-slate-200", "bg-slate-50/70");
+        selectedBtn.classList.add("border-rose-500", "bg-rose-50");
+        const badge = selectedBtn.querySelector("span:first-child");
+        if (badge) {
+          badge.className = "w-9 h-9 rounded-xl bg-rose-600 text-white font-black flex items-center justify-center shrink-0";
+        }
+        soundFX.wrong();
+      }
+
+      const originalQ = QUESTIONS_BANK.find((item) => item.id === currentQ.id);
+      const explanationText = originalQ ? originalQ.explanation : "";
+
+      feedbackBox.classList.remove("hidden");
+      if (isCorrect) {
+        feedbackBox.className = "mt-6 p-4 sm:p-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50/90 text-emerald-950 animate-pop";
+        feedbackIcon.textContent = "🎉";
+        feedbackTitle.textContent = "إجابة صحيحة! أحسنت (+1 نقطة)";
+        feedbackExplanation.textContent = explanationText;
+      } else {
+        feedbackBox.className = "mt-6 p-4 sm:p-5 rounded-2xl border-2 border-rose-300 bg-rose-50/90 text-rose-950 animate-pop";
+        feedbackIcon.textContent = "💡";
+        feedbackTitle.textContent = "إجابة غير صحيحة — تعرّف على السبب:";
+        feedbackExplanation.innerHTML = `${explanationText} (الإجابة الصحيحة: ${currentQ.correctText})`;
+      }
+
+      state.history.push({
+        number: state.currentIndex + 1,
+        topic: currentQ.topic,
+        question: currentQ.question,
+        selectedText: selectedOpt.text,
+        correctText: currentQ.correctText,
+        isCorrect,
+        explanation: explanationText
+      });
+
+      nextBtn.disabled = false;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (!state.answered) return;
+      soundFX.click();
+
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    function showResults() {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      soundFX.finish();
+
+      const total = state.questions.length;
+      const score = state.score;
+      const percentage = Math.round((score / total) * 100);
+
+      let grade = "جيد";
+      let emoji = "🌟";
+      let heading = `عمل رائع يا ${state.studentName}!`;
+
+      if (percentage >= 90) {
+        grade = "ممتاز جداً";
+        emoji = "🏆";
+        heading = `مبدع ومتميز يا ${state.studentName}!`;
+      } else if (percentage >= 75) {
+        grade = "جيد جداً";
+        emoji = "🥇";
+        heading = `أداء رائع يا ${state.studentName}!`;
+      } else if (percentage >= 60) {
+        grade = "جيد";
+        emoji = "👏";
+        heading = `بداية موفقة يا ${state.studentName}!`;
+      } else {
+        grade = "يحتاج إلى مراجعة";
+        emoji = "📚";
+        heading = `راجع الدروس وحاول مرة أخرى يا ${state.studentName}!`;
+      }
+
+      const sectionLabel = state.studentClass ? ` • الفصل: ${state.studentClass}` : "";
+      document.getElementById("resultEmoji").textContent = emoji;
+      document.getElementById("resultHeading").textContent = heading;
+      document.getElementById("resultStudentMeta").textContent = `${state.studentName}${sectionLabel}`;
+      document.getElementById("finalScoreDisplay").textContent = `${score} / ${total}`;
+      document.getElementById("finalPercentageDisplay").textContent = `النسبة: ${percentage}%`;
+      document.getElementById("gradeBadge").textContent = `التقدير: ${grade}`;
+
+      reviewList.innerHTML = "";
+      state.history.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = `p-4 rounded-2xl border-2 ${
+          item.isCorrect
+            ? "border-emerald-200 bg-emerald-50/50"
+            : "border-rose-200 bg-rose-50/50"
+        }`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">
+              سؤال ${item.number} • ${item.topic}
+            </span>
+            <span class="text-xs font-black px-2.5 py-1 rounded-lg ${
+              item.isCorrect ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"
+            }">
+              ${item.isCorrect ? "صحيح (+1)" : "خاطئ (0)"}
+            </span>
+          </div>
+          <p class="font-extrabold text-slate-900 text-sm sm:text-base mb-2">${item.question}</p>
+          <p class="text-xs sm:text-sm font-bold text-slate-700 mb-1">
+            إجابتك: <span class="${item.isCorrect ? "text-emerald-700" : "text-rose-700"}">${item.selectedText}</span>
+          </p>
+          ${
+            !item.isCorrect
+              ? `<p class="text-xs sm:text-sm font-bold text-emerald-800 mb-1">الإجابة الصحيحة: ${item.correctText}</p>`
+              : ""
+          }
+          <p class="text-xs text-slate-600 font-semibold mt-1.5 leading-relaxed">${item.explanation}</p>
+        `;
+
+        reviewList.appendChild(card);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    retrySameStudentBtn.addEventListener("click", () => {
+      soundFX.click();
+      startQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    changeStudentBtn.addEventListener("click", () => {
+      soundFX.click();
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+      studentNameInput.value = "";
+      studentClassInput.value = "";
+      studentNameInput.focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
