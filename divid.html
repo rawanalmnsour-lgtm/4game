@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي أبطال القسمة - الصف الرابع الابتدائي</title>
+    <!-- استيراد خط عربي واضح ومناسب للأطفال -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 2.2s infinite',
+                        'pop': 'pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        'shake': 'shake 0.4s ease-in-out',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pop: {
+                            '0%': { transform: 'scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '20%, 60%': { transform: 'translateX(-8px)' },
+                            '40%, 80%': { transform: 'translateX(8px)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #fef9c3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* تأثير الأزرار ثلاثية الأبعاد المبهجة للأطفال */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+        }
+
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 0 #cbd5e1;
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 9px 0 #94a3b8;
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #94a3b8;
+        }
+
+        .option-correct {
+            background-color: #22c55e !important;
+            border-color: #15803d !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 0 #15803d !important;
+            transform: scale(1.03);
+        }
+
+        .option-wrong {
+            background-color: #ef4444 !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 0 #b91c1c !important;
+        }
+
+        /* عرض المعادلة الرياضية بالأرقام الإنجليزية باتجاه LTR سليم */
+        .math-ltr {
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        /* شهادة التقدير وتنسيق الطباعة */
+        .certificate-border {
+            background-image: radial-gradient(circle at 20px 20px, #ddd6fe 3px, transparent 0),
+                              radial-gradient(circle at 60px 60px, #bae6fd 3px, transparent 0);
+            background-size: 80px 80px;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #certificate-card {
+                box-shadow: none !important;
+                border: 6px double #8b5cf6 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col justify-between">
+
+    <!-- خلفية زخرفية كرتونية لطيفة -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 no-print">
+        <div class="absolute top-6 right-8 text-5xl opacity-25 animate-float">➗</div>
+        <div class="absolute top-28 left-10 text-6xl opacity-20 animate-bounce-slow">🚀</div>
+        <div class="absolute bottom-16 right-12 text-6xl opacity-20 animate-float">🏆</div>
+        <div class="absolute bottom-24 left-12 text-5xl opacity-25 animate-bounce-slow">⭐</div>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <header class="relative z-10 w-full max-w-4xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between no-print">
+        <div class="flex items-center gap-2.5 bg-white/90 backdrop-blur px-4 py-2 rounded-2xl shadow-sm border-2 border-purple-200">
+            <span class="text-2xl">🦉</span>
+            <div>
+                <h1 class="text-base sm:text-lg font-extrabold text-purple-700 leading-tight">تحدي أبطال القسمة</h1>
+                <p class="text-xs text-slate-500 font-bold">الصف الرابع الابتدائي • 50 سؤالاً غير مكرر</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- زر كتم/تشغيل الصوت -->
+            <button id="sound-toggle" onclick="toggleSound()" title="تشغيل / كتم الصوت"
+                class="bg-white/90 hover:bg-white border-2 border-sky-200 text-sky-700 p-2.5 rounded-2xl shadow-sm transition flex items-center gap-1.5 font-bold text-sm cursor-pointer">
+                <span id="sound-icon" class="text-xl">🔊</span>
+                <span id="sound-label" class="hidden sm:inline">الصوت يعمل</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- الحاوية الرئيسية -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-4">
+        <div class="w-full max-w-3xl">
+
+            <!-- ==================== 1. شاشة البداية ==================== -->
+            <section id="start-screen" class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-xl border-4 border-purple-300 text-center animate-pop">
+                <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-400 text-5xl shadow-lg mb-4 animate-bounce-slow border-4 border-white">
+                    ➗
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-800 mb-2">
+                    أهلاً بك في تحدي أبطال القسمة!
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg font-medium max-w-xl mx-auto mb-6">
+                    اختبر مهارتك في <span class="font-extrabold text-purple-700">50 سؤالاً عشوائياً غير مكرر</span> من حقائق القسمة الأساسية (المقسوم عليه من <span class="font-extrabold text-amber-600">1</span> إلى <span class="font-extrabold text-amber-600">10</span> بدون باقٍ).
+                </p>
+
+                <!-- بطاقات قواعد اللعبة -->
+                <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-lg mx-auto mb-7">
+                    <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3">
+                        <div class="text-2xl mb-1">🎯</div>
+                        <div class="text-xs sm:text-sm font-extrabold text-purple-800">50 مسألة قسمة</div>
+                        <div class="text-[11px] text-purple-600">عشوائية بدون باقٍ</div>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                        <div class="text-2xl mb-1">⏱️</div>
+                        <div class="text-xs sm:text-sm font-extrabold text-amber-800">15 ثانية</div>
+                        <div class="text-[11px] text-amber-600">لكل سؤال</div>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+                        <div class="text-2xl mb-1">📜</div>
+                        <div class="text-xs sm:text-sm font-extrabold text-emerald-800">شهادة تفوق</div>
+                        <div class="text-[11px] text-emerald-600">باسمك في النهاية</div>
+                    </div>
+                </div>
+
+                <!-- إدخال اسم الطالب -->
+                <div class="max-w-md mx-auto mb-6 text-right">
+                    <label for="student-name" class="block text-sm sm:text-base font-extrabold text-slate-700 mb-2">
+                        ✏️ اكتب اسمك يا بطل / يا بطلة:
+                    </label>
+                    <input type="text" id="student-name" maxlength="35" placeholder="مثال: عمر خالد / نورة سعد"
+                        class="w-full px-5 py-3.5 text-lg font-bold text-slate-800 bg-slate-50 border-3 border-purple-200 rounded-2xl focus:outline-none focus:border-purple-500 focus:bg-white transition shadow-inner text-center"
+                        onkeypress="if(event.key === 'Enter') startGame()">
+                    <p id="name-error" class="hidden text-red-600 text-sm font-bold mt-2 text-center animate-shake">
+                        ⚠️ من فضلك اكتب اسمك أولاً لنجهز لك شهادة التقدير!
+                    </p>
+                </div>
+
+                <button onclick="startGame()"
+                    class="btn-3d bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white text-xl sm:text-2xl font-black px-10 py-4 rounded-2xl cursor-pointer inline-flex items-center gap-3">
+                    <span>ابدأ تحدي القسمة</span>
+                    <span class="text-2xl">🚀</span>
+                </button>
+            </section>
+
+            <!-- ==================== 2. شاشة اللعب ==================== -->
+            <section id="quiz-screen" class="hidden">
+                <!-- لوحة الحالة العلوية: الاسم، التقدم، النقاط، الوسام -->
+                <div class="bg-white/95 backdrop-blur rounded-3xl p-4 sm:p-5 shadow-lg border-3 border-purple-200 mb-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <!-- اسم الطالب والوسام الحالي -->
+                        <div class="flex items-center gap-2">
+                            <span class="bg-purple-100 text-purple-800 font-extrabold px-3 py-1 rounded-xl text-sm sm:text-base">
+                                👤 <span id="display-name">البطل</span>
+                            </span>
+                            <span id="badge-pill" class="bg-amber-100 text-amber-800 border border-amber-300 font-extrabold px-3 py-1 rounded-xl text-xs sm:text-sm transition-all">
+                                🌱 مستكشف القسمة
+                            </span>
+                        </div>
+
+                        <!-- النقاط والسلسلة المتتالية -->
+                        <div class="flex items-center gap-2 sm:gap-3">
+                            <div class="bg-orange-50 border border-orange-200 px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold text-orange-700" title="سلسلة الإجابات الصحيحة المتتالية">
+                                🔥 متتالية: <span id="streak-count">0</span>
+                            </div>
+                            <div class="bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold text-emerald-700">
+                                ⭐ النقاط: <span id="score-count">0</span> / 50
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- شريط تقدم الأسئلة (من 1 إلى 50) -->
+                    <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-600 mb-1.5">
+                        <span>السؤال <span id="current-q-num" class="text-purple-700 text-base">1</span> من <span class="text-slate-800">50</span></span>
+                        <span>الإنجاز: <span id="progress-percent">0%</span></span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-3.5 rounded-full overflow-hidden p-0.5">
+                        <div id="questions-progress-bar" class="bg-gradient-to-r from-purple-500 via-indigo-500 to-sky-500 h-full rounded-full transition-all duration-500" style="width: 2%"></div>
+                    </div>
+                </div>
+
+                <!-- بطاقة السؤال والمؤقت -->
+                <div id="question-card" class="bg-white/95 backdrop-blur rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-sky-300 relative overflow-hidden">
+                    
+                    <!-- مؤقت السؤال التنازلي -->
+                    <div class="mb-5">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs sm:text-sm font-extrabold text-slate-500 flex items-center gap-1">
+                                ⏳ الوقت المتبقي للسؤال:
+                            </span>
+                            <span id="timer-text" class="text-base sm:text-lg font-black text-emerald-600 bg-emerald-50 px-3 py-0.5 rounded-xl border border-emerald-200">
+                                15 ثانية
+                            </span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+                            <div id="timer-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-200" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- منطقة عرض مسألة القسمة باتجاه LTR سليم للأرقام الإنجليزية (72 ÷ 8 = ?) -->
+                    <div class="bg-gradient-to-b from-purple-50 to-sky-50 border-3 border-purple-100 rounded-3xl py-6 px-4 mb-6 text-center shadow-inner">
+                        <p class="text-sm sm:text-base font-bold text-purple-700 mb-2">ما ناتج عملية القسمة التالية؟</p>
+                        <div dir="ltr" class="math-ltr text-5xl sm:text-7xl font-black text-slate-800 tracking-wider flex items-center justify-center gap-3 sm:gap-5">
+                            <span id="dividend-el" class="text-purple-700">72</span>
+                            <span class="text-amber-500 text-4xl sm:text-6xl">÷</span>
+                            <span id="divisor-el" class="text-sky-600">8</span>
+                            <span class="text-slate-400 text-4xl sm:text-6xl">=</span>
+                            <span id="question-mark" class="inline-block min-w-[70px] sm:min-w-[95px] px-3 py-1 bg-white rounded-2xl border-3 border-dashed border-amber-400 text-amber-500">؟</span>
+                        </div>
+                    </div>
+
+                    <!-- الخيارات الأربعة -->
+                    <div id="options-grid" class="grid grid-cols-2 gap-3 sm:gap-4 mb-4">
+                        <!-- يتم توليد الأزرار الأربعة برمجياً -->
+                    </div>
+
+                    <!-- شريط التغذية الراجعة الفورية -->
+                    <div id="feedback-box" class="hidden rounded-2xl p-4 text-center font-extrabold text-base sm:text-lg transition-all animate-pop">
+                        <p id="feedback-message"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 3. شاشة النتائج وشهادة التقدير ==================== -->
+            <section id="result-screen" class="hidden animate-pop">
+                <div id="certificate-card" class="bg-white certificate-border rounded-3xl p-6 sm:p-10 shadow-2xl border-8 border-double border-purple-400 text-center relative">
+                    
+                    <!-- شريط علوي للشهادة -->
+                    <div class="flex justify-center items-center gap-3 mb-3">
+                        <span class="text-3xl sm:text-4xl">🌟</span>
+                        <span class="bg-purple-100 text-purple-800 border-2 border-purple-300 px-5 py-1.5 rounded-full text-sm sm:text-base font-black">
+                            شهادة تفوق وإنجاز
+                        </span>
+                        <span class="text-3xl sm:text-4xl">🌟</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-4xl font-black text-purple-800 mb-2">
+                        تحدي أبطال القسمة
+                    </h2>
+                    <p class="text-slate-600 font-bold text-sm sm:text-base mb-4">
+                        تُمنح هذه الشهادة بكل فخر واعتزاز إلى الطالب/ة المبدع/ة:
+                    </p>
+
+                    <!-- اسم الطالب في الشهادة -->
+                    <div class="inline-block bg-gradient-to-r from-purple-50 via-amber-50 to-purple-50 border-2 border-purple-300 rounded-2xl px-8 py-3 mb-4 shadow-sm">
+                        <span id="cert-student-name" class="text-2xl sm:text-4xl font-black text-purple-800">
+                            اسم الطالب
+                        </span>
+                    </div>
+
+                    <!-- التقييم والوسام النهائي -->
+                    <div class="mb-6">
+                        <div id="final-medal" class="text-5xl sm:text-6xl mb-2">🏆</div>
+                        <h3 id="final-rank-title" class="text-xl sm:text-2xl font-black text-emerald-700">
+                            أسطورة القسمة والرياضيات!
+                        </h3>
+                        <p id="final-encouragement" class="text-slate-600 font-bold text-sm sm:text-base mt-1 max-w-lg mx-auto">
+                            أداء مذهل! لقد أتقنت حقائق القسمة ببراعة وسرعة فائقة.
+                        </p>
+                    </div>
+
+                    <!-- إحصائيات النتيجة -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 text-center">
+                        <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3">
+                            <div class="text-xs font-bold text-purple-600 mb-1">الدرجة النهائية</div>
+                            <div class="text-xl sm:text-2xl font-black text-purple-900"><span id="res-score">0</span> / 50</div>
+                        </div>
+                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+                            <div class="text-xs font-bold text-emerald-600 mb-1">النسبة المئوية</div>
+                            <div class="text-xl sm:text-2xl font-black text-emerald-800" id="res-percent">0%</div>
+                        </div>
+                        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                            <div class="text-xs font-bold text-amber-600 mb-1">الوسام المكتسب</div>
+                            <div class="text-sm sm:text-base font-black text-amber-800" id="res-badge">بطل الأبطال</div>
+                        </div>
+                        <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-3">
+                            <div class="text-xs font-bold text-rose-600 mb-1">صحيحة / خاطئة</div>
+                            <div class="text-lg sm:text-xl font-black text-slate-800">
+                                <span class="text-emerald-600" id="res-correct">0</span> / <span class="text-rose-600" id="res-wrong">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تذييل الشهادة -->
+                    <div class="flex flex-wrap items-center justify-between text-xs sm:text-sm font-bold text-slate-500 border-t-2 border-dashed border-purple-200 pt-4 mb-6">
+                        <span>📚 الصف الرابع الابتدائي (حقائق القسمة 1 - 10) • الزمن: <span id="res-time">0 ث</span></span>
+                        <span id="cert-date">📅 التاريخ: --/--/----</span>
+                    </div>
+
+                    <!-- أزرار التحكم (تُخفى عند الطباعة) -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 no-print">
+                        <button onclick="window.print()"
+                            class="btn-3d bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-black text-base sm:text-lg px-6 py-3.5 rounded-2xl cursor-pointer inline-flex items-center gap-2">
+                            <span>🖨️ طباعة أو حفظ الشهادة</span>
+                        </button>
+                        <button onclick="restartGame()"
+                            class="btn-3d bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-black text-base sm:text-lg px-6 py-3.5 rounded-2xl cursor-pointer inline-flex items-center gap-2">
+                            <span>🔄 العب مرة أخرى (50 سؤالاً)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- قسم مراجعة الأخطاء (إن وجدت) لتعزيز التعلم -->
+                <div id="mistakes-review-box" class="hidden mt-6 bg-white/95 rounded-3xl p-5 sm:p-6 shadow-lg border-3 border-rose-200 no-print">
+                    <h4 class="text-lg sm:text-xl font-black text-rose-700 mb-3 flex items-center gap-2">
+                        <span>📝 بطاقات المراجعة السريعة (لنتعلم من أخطائنا):</span>
+                    </h4>
+                    <div id="mistakes-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- تُضاف هنا المسائل التي أخطأ فيها الطالب مع إجاباتها الصحيحة -->
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="relative z-10 text-center py-3 text-xs sm:text-sm font-bold text-slate-500 no-print">
+        تطبيق تعليمي تفاعلي لمادة الرياضيات • الصف الرابع الابتدائي 🎓
+    </footer>
+
+    <script>
+        /* ==================== إعدادات اللعبة والمتغيرات العامة ==================== */
+        const TOTAL_QUESTIONS = 50;
+        const QUESTION_TIME_LIMIT = 15; // 15 ثانية لكل سؤال
+
+        let studentName = "";
+        let questions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let streak = 0;
+        let maxStreak = 0;
+        let mistakes = [];
+
+        let questionTimerInterval = null;
+        let timeLeft = QUESTION_TIME_LIMIT;
+        let lastTickSecond = QUESTION_TIME_LIMIT;
+        let gameStartTime = null;
+        let isAnswered = false;
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        // عبارات التحفيز العشوائية عند الإجابة الصحيحة
+        const PRAISE_MESSAGES = [
+            "رائع يا بطل! إجابة صحيحة وسريعة 🌟",
+            "ممتاز! ذكاؤك في القسمة مذهل 🚀",
+            "أحسنت! استمر بهذا التألق 👏",
+            "عبقري! إجابة دقيقة 100% 🎯",
+            "مبدع! خطوة جديدة نحو القمة 🏆",
+            "يا سلام عليك! بطل القسمة الحقيقي ⭐"
+        ];
+
+        /* ==================== نظام الصوتيات (Web Audio API) ==================== */
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const label = document.getElementById('sound-label');
+            if (soundEnabled) {
+                icon.textContent = '🔊';
+                label.textContent = 'الصوت يعمل';
+                initAudio();
+                playTone(523.25, 'sine', 0.12, 0.15);
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'الصوت مكتوم';
+            }
+        }
+
+        function playTone(freq, type, duration, volume = 0.2, delay = 0) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+                gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {
+                // تجاهل أي قيود صوتية من المتصفح
+            }
+        }
+
+        function playSuccessSound() {
+            // نغمة صاعدة مبهجة (C5 -> E5 -> G5)
+            playTone(523.25, 'triangle', 0.15, 0.22, 0);
+            playTone(659.25, 'triangle', 0.15, 0.22, 0.09);
+            playTone(783.99, 'triangle', 0.25, 0.25, 0.18);
+        }
+
+        function playWrongSound() {
+            // نغمة تنبيه لطيفة غير مزعجة للأطفال
+            playTone(311.13, 'sine', 0.2, 0.2, 0);
+            playTone(261.63, 'sine', 0.3, 0.2, 0.15);
+        }
+
+        function playCelebrationSound() {
+            // معزوفة احتفالية قصيرة في نهاية التحدي
+            const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+            const delays = [0, 0.12, 0.24, 0.36, 0.55, 0.70];
+            notes.forEach((n, idx) => {
+                playTone(n, 'triangle', 0.28, 0.25, delays[idx]);
+            });
+        }
+
+        function playTickSound() {
+            // صوت تنبيه خفيف في الثواني الأربع الأخيرة
+            playTone(880, 'sine', 0.06, 0.12, 0);
+        }
+
+        /* ==================== توليد ٥٠ سؤال قسمة عشوائي غير مكرر مع خيارات ذكية ==================== */
+        function generateQuestions() {
+            // إنشاء جميع حقائق القسمة الأساسية المرتبطة بجداول الضرب (100 مسألة فريدة بدون باقٍ)
+            // المقسوم عليه (divisor) من 1 إلى 10، وناتج القسمة (quotient) من 1 إلى 10
+            const allDivisionFacts = [];
+            for (let divisor = 1; divisor <= 10; divisor++) {
+                for (let quotient = 1; quotient <= 10; quotient++) {
+                    const dividend = divisor * quotient;
+                    allDivisionFacts.push({
+                        dividend, // المقسوم (مثل 72)
+                        divisor,  // المقسوم عليه (مثل 8)
+                        answer: quotient // ناتج القسمة (مثل 9)
+                    });
+                }
+            }
+
+            // خلط جميع المسائل المئة عشوائياً (خوارزمية Fisher-Yates) لضمان عدم تكرار أي سؤال
+            for (let i = allDivisionFacts.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [allDivisionFacts[i], allDivisionFacts[j]] = [allDivisionFacts[j], allDivisionFacts[i]];
+            }
+
+            // اختيار أول 50 مسألة فريدة وتوليد 4 خيارات ذكية لكل سؤال
+            return allDivisionFacts.slice(0, TOTAL_QUESTIONS).map(item => {
+                const optionsSet = new Set([item.answer]);
+
+                // توليد خيارات مموهة قريبة ومنطقية (بدون أرقام سالبة أو صفر أو تكرار)
+                const candidates = [
+                    item.answer + 1,
+                    item.answer - 1,
+                    item.answer + 2,
+                    item.answer - 2,
+                    item.divisor, // الخلط بين المقسوم عليه والناتج (مثلاً 72 ÷ 8 -> 8)
+                    item.divisor + 1,
+                    item.divisor - 1,
+                    item.answer + 3,
+                    Math.floor(item.dividend / Math.max(1, item.divisor - 1)),
+                    Math.ceil(item.dividend / (item.divisor + 1))
+                ];
+
+                // خلط المرشحين
+                candidates.sort(() => Math.random() - 0.5);
+
+                for (const val of candidates) {
+                    if (optionsSet.size < 4 && Number.isInteger(val) && val > 0 && val <= 15 && val !== item.answer) {
+                        optionsSet.add(val);
+                    }
+                }
+
+                // احتياطي في حال الحاجة لخيارات إضافية ضمن النطاق الطبيعي (1 إلى 12)
+                let fallback = 1;
+                while (optionsSet.size < 4) {
+                    if (fallback !== item.answer) {
+                        optionsSet.add(fallback);
+                    }
+                    fallback++;
+                }
+
+                // تحويل المجموعة إلى مصفوفة وخلط ترتيب الخيارات الأربعة
+                const shuffledOptions = Array.from(optionsSet).sort(() => Math.random() - 0.5);
+
+                return {
+                    dividend: item.dividend,
+                    divisor: item.divisor,
+                    answer: item.answer,
+                    options: shuffledOptions
+                };
+            });
+        }
+
+        /* ==================== بدء اللعبة وإدارة الجولات ==================== */
+        function startGame() {
+            const nameInput = document.getElementById('student-name');
+            const nameError = document.getElementById('name-error');
+            const trimmedName = nameInput.value.trim();
+
+            if (!trimmedName) {
+                nameError.classList.remove('hidden');
+                nameInput.focus();
+                return;
+            }
+
+            nameError.classList.add('hidden');
+            studentName = trimmedName;
+            initAudio();
+
+            // تصفير البيانات وإعداد الجولة
+            questions = generateQuestions();
+            currentIndex = 0;
+            score = 0;
+            streak = 0;
+            maxStreak = 0;
+            mistakes = [];
+            gameStartTime = Date.now();
+
+            // تحديث واجهة المستخدم
+            document.getElementById('display-name').textContent = studentName;
+            document.getElementById('score-count').textContent = '0';
+            document.getElementById('streak-count').textContent = '0';
+            updateBadge();
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            loadQuestion();
+        }
+
+        function restartGame() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        function loadQuestion() {
+            clearInterval(questionTimerInterval);
+            isAnswered = false;
+            timeLeft = QUESTION_TIME_LIMIT;
+            lastTickSecond = QUESTION_TIME_LIMIT;
+
+            const q = questions[currentIndex];
+            const qNum = currentIndex + 1;
+
+            // تحديث عداد الأسئلة وشريط التقدم
+            document.getElementById('current-q-num').textContent = qNum;
+            const percentDone = Math.round(((qNum - 1) / TOTAL_QUESTIONS) * 100);
+            document.getElementById('progress-percent').textContent = percentDone + '%';
+            document.getElementById('questions-progress-bar').style.width = `${(qNum / TOTAL_QUESTIONS) * 100}%`;
+
+            // عرض أرقام مسألة القسمة بالأرقام الإنجليزية (المقسوم ÷ المقسوم عليه = ؟)
+            document.getElementById('dividend-el').textContent = q.dividend;
+            document.getElementById('divisor-el').textContent = q.divisor;
+            const qMark = document.getElementById('question-mark');
+            qMark.textContent = '؟';
+            qMark.className = 'inline-block min-w-[70px] sm:min-w-[95px] px-3 py-1 bg-white rounded-2xl border-3 border-dashed border-amber-400 text-amber-500';
+
+            // إخفاء التغذية الراجعة
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.classList.add('hidden');
+
+            // بناء أزرار الخيارات الأربعة بالأرقام الإنجليزية
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn math-ltr bg-white hover:bg-purple-50 border-3 border-slate-300 rounded-2xl py-4 sm:py-5 text-3xl sm:text-4xl font-black text-slate-800 cursor-pointer';
+                btn.textContent = opt;
+                btn.dataset.value = opt;
+                btn.onclick = () => handleAnswer(opt, btn);
+                optionsGrid.appendChild(btn);
+            });
+
+            // بدء مؤقت السؤال
+            updateTimerUI();
+            questionTimerInterval = setInterval(() => {
+                timeLeft -= 0.1;
+                if (timeLeft <= 0) {
+                    timeLeft = 0;
+                    updateTimerUI();
+                    clearInterval(questionTimerInterval);
+                    handleTimeOut();
+                } else {
+                    updateTimerUI();
+                }
+            }, 100);
+        }
+
+        function updateTimerUI() {
+            const timerText = document.getElementById('timer-text');
+            const timerBar = document.getElementById('timer-bar');
+            const ceilSeconds = Math.ceil(timeLeft);
+            const percentage = (timeLeft / QUESTION_TIME_LIMIT) * 100;
+
+            if (ceilSeconds !== lastTickSecond) {
+                lastTickSecond = ceilSeconds;
+                if (ceilSeconds > 0 && ceilSeconds <= 4 && !isAnswered) {
+                    playTickSound();
+                }
+            }
+
+            timerText.textContent = `${ceilSeconds} ثانية`;
+            timerBar.style.width = `${percentage}%`;
+
+            if (timeLeft > 8) {
+                timerBar.className = 'bg-emerald-500 h-full rounded-full transition-all duration-100';
+                timerText.className = 'text-base sm:text-lg font-black text-emerald-600 bg-emerald-50 px-3 py-0.5 rounded-xl border border-emerald-200';
+            } else if (timeLeft > 4) {
+                timerBar.className = 'bg-amber-500 h-full rounded-full transition-all duration-100';
+                timerText.className = 'text-base sm:text-lg font-black text-amber-600 bg-amber-50 px-3 py-0.5 rounded-xl border border-amber-200';
+            } else {
+                timerBar.className = 'bg-rose-500 h-full rounded-full transition-all duration-100';
+                timerText.className = 'text-base sm:text-lg font-black text-rose-600 bg-rose-50 px-3 py-0.5 rounded-xl border border-rose-200 animate-pulse';
+            }
+        }
+
+        /* ==================== معالجة الإجابة أو انتهاء الوقت ==================== */
+        function handleAnswer(selectedValue, clickedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+            clearInterval(questionTimerInterval);
+
+            const q = questions[currentIndex];
+            const isCorrect = (selectedValue === q.answer);
+            const allButtons = document.querySelectorAll('#options-grid button');
+
+            // تعطيل جميع الأزرار وإظهار الإجابة الصحيحة بالأخضر
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                const val = Number(btn.dataset.value);
+                if (val === q.answer) {
+                    btn.classList.add('option-correct');
+                }
+            });
+
+            // تحديث علامة الاستفهام بالناتج الصحيح
+            const qMark = document.getElementById('question-mark');
+            qMark.textContent = q.answer;
+
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackMsg = document.getElementById('feedback-message');
+            feedbackBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                score++;
+                streak++;
+                if (streak > maxStreak) maxStreak = streak;
+
+                qMark.className = 'inline-block min-w-[70px] sm:min-w-[95px] px-3 py-1 bg-emerald-500 rounded-2xl border-3 border-emerald-600 text-white';
+                feedbackBox.className = 'rounded-2xl p-4 text-center font-extrabold text-base sm:text-lg bg-emerald-100 border-2 border-emerald-400 text-emerald-800 animate-pop';
+                
+                const randomPraise = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+                feedbackMsg.textContent = randomPraise;
+                playSuccessSound();
+            } else {
+                streak = 0;
+                clickedBtn.classList.add('option-wrong');
+                mistakes.push({
+                    dividend: q.dividend,
+                    divisor: q.divisor,
+                    answer: q.answer,
+                    userAnswer: String(selectedValue)
+                });
+
+                qMark.className = 'inline-block min-w-[70px] sm:min-w-[95px] px-3 py-1 bg-rose-500 rounded-2xl border-3 border-rose-600 text-white';
+                feedbackBox.className = 'rounded-2xl p-4 text-center font-extrabold text-base sm:text-lg bg-rose-100 border-2 border-rose-400 text-rose-800 animate-shake';
+                feedbackMsg.innerHTML = `❌ إجابة غير صحيحة! الإجابة الصحيحة هي: <span dir="ltr" class="math-ltr inline-block bg-emerald-600 text-white px-3 py-0.5 rounded-lg mx-1">${q.dividend} ÷ ${q.divisor} = ${q.answer}</span> (لأن <span dir="ltr" class="math-ltr inline-block font-black">${q.divisor} × ${q.answer} = ${q.dividend}</span>)`;
+                playWrongSound();
+            }
+
+            // تحديث العدادات والأوسمة
+            document.getElementById('score-count').textContent = score;
+            document.getElementById('streak-count').textContent = streak;
+            updateBadge();
+
+            // الانتقال التلقائي للسؤال التالي
+            setTimeout(nextStep, isCorrect ? 1250 : 2300);
+        }
+
+        function handleTimeOut() {
+            if (isAnswered) return;
+            isAnswered = true;
+            streak = 0;
+
+            const q = questions[currentIndex];
+            mistakes.push({
+                dividend: q.dividend,
+                divisor: q.divisor,
+                answer: q.answer,
+                userAnswer: 'انتهى الوقت ⏱️'
+            });
+
+            const allButtons = document.querySelectorAll('#options-grid button');
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                if (Number(btn.dataset.value) === q.answer) {
+                    btn.classList.add('option-correct');
+                }
+            });
+
+            const qMark = document.getElementById('question-mark');
+            qMark.textContent = q.answer;
+            qMark.className = 'inline-block min-w-[70px] sm:min-w-[95px] px-3 py-1 bg-amber-500 rounded-2xl border-3 border-amber-600 text-white';
+
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackMsg = document.getElementById('feedback-message');
+            feedbackBox.classList.remove('hidden');
+            feedbackBox.className = 'rounded-2xl p-4 text-center font-extrabold text-base sm:text-lg bg-amber-100 border-2 border-amber-400 text-amber-900 animate-shake';
+            feedbackMsg.innerHTML = `⏰ انتهى وقت السؤال! الإجابة الصحيحة هي: <span dir="ltr" class="math-ltr inline-block bg-emerald-600 text-white px-3 py-0.5 rounded-lg mx-1">${q.dividend} ÷ ${q.divisor} = ${q.answer}</span> (لأن <span dir="ltr" class="math-ltr inline-block font-black">${q.divisor} × ${q.answer} = ${q.dividend}</span>)`;
+
+            document.getElementById('streak-count').textContent = '0';
+            playWrongSound();
+
+            setTimeout(nextStep, 2300);
+        }
+
+        function getCurrentBadgeLabel() {
+            if (score >= 42 || streak >= 18) {
+                return { text: '👑 بطل الأبطال', classes: 'bg-purple-100 text-purple-800 border border-purple-300 font-extrabold px-3 py-1 rounded-xl text-xs sm:text-sm' };
+            } else if (score >= 28 || streak >= 10) {
+                return { text: '🚀 عبقري الرياضيات', classes: 'bg-sky-100 text-sky-800 border border-sky-300 font-extrabold px-3 py-1 rounded-xl text-xs sm:text-sm' };
+            } else if (score >= 12 || streak >= 5) {
+                return { text: '⭐ فارس القسمة', classes: 'bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold px-3 py-1 rounded-xl text-xs sm:text-sm' };
+            } else {
+                return { text: '🌱 مستكشف الأرقام', classes: 'bg-amber-100 text-amber-800 border border-amber-300 font-extrabold px-3 py-1 rounded-xl text-xs sm:text-sm' };
+            }
+        }
+
+        function updateBadge() {
+            const badgePill = document.getElementById('badge-pill');
+            const badge = getCurrentBadgeLabel();
+            badgePill.textContent = badge.text;
+            badgePill.className = badge.classes;
+        }
+
+        function nextStep() {
+            currentIndex++;
+            if (currentIndex < TOTAL_QUESTIONS) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        /* ==================== عرض شاشة النتائج وشهادة التقدير ==================== */
+        function showResults() {
+            clearInterval(questionTimerInterval);
+            playCelebrationSound();
+
+            const totalSeconds = Math.floor((Date.now() - gameStartTime) / 1000);
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            const formattedTime = `${minutes} د و ${seconds} ث`;
+
+            const percentage = Math.round((score / TOTAL_QUESTIONS) * 100);
+            const wrongCount = TOTAL_QUESTIONS - score;
+            const finalBadge = getCurrentBadgeLabel();
+
+            // تعبئة بيانات الشهادة بالأرقام الإنجليزية
+            document.getElementById('cert-student-name').textContent = studentName;
+            document.getElementById('res-score').textContent = score;
+            document.getElementById('res-percent').textContent = percentage + '%';
+            document.getElementById('res-badge').textContent = finalBadge.text;
+            document.getElementById('res-time').textContent = formattedTime;
+            document.getElementById('res-correct').textContent = score;
+            document.getElementById('res-wrong').textContent = wrongCount;
+
+            // التاريخ الحالي بأرقام إنجليزية واضحة
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('en-GB');
+            document.getElementById('cert-date').textContent = `📅 التاريخ: ${dateStr}`;
+
+            // تحديد اللقب والتشجيع حسب الدرجة
+            const medalEl = document.getElementById('final-medal');
+            const rankEl = document.getElementById('final-rank-title');
+            const encEl = document.getElementById('final-encouragement');
+
+            if (percentage >= 90) {
+                medalEl.textContent = '🏆';
+                rankEl.textContent = 'أسطورة القسمة بامتياز!';
+                rankEl.className = 'text-xl sm:text-3xl font-black text-emerald-600';
+                encEl.textContent = 'ما شاء الله! أداء استثنائي وسرعة بديهة رائعة، أنت فخر الصف الرابع الابتدائي.';
+            } else if (percentage >= 75) {
+                medalEl.textContent = '🥇';
+                rankEl.textContent = 'بطل القسمة المتألق!';
+                rankEl.className = 'text-xl sm:text-3xl font-black text-purple-700';
+                encEl.textContent = 'أحسنت يا بطل! مستوى رائع جداً، ومع قليل من التدريب ستصل للدرجة الكاملة.';
+            } else if (percentage >= 50) {
+                medalEl.textContent = '🥈';
+                rankEl.textContent = 'نجم الحساب المجتهد!';
+                rankEl.className = 'text-xl sm:text-3xl font-black text-amber-600';
+                encEl.textContent = 'بداية طيبة وجهد جميل! راجع المسائل أدناه وأعد المحاولة لتحقق نتيجة أعلى.';
+            } else {
+                medalEl.textContent = '🌟';
+                rankEl.textContent = 'بطل مثابر في طريق التفوق!';
+                rankEl.className = 'text-xl sm:text-3xl font-black text-sky-600';
+                encEl.textContent = 'لا تستسلم يا بطل! التدريب المستمر يصنع الأبطال، راجع حقائق القسمة وحاول مرة أخرى.';
+            }
+
+            // عرض بطاقات مراجعة الأخطاء إن وجدت
+            const mistakesBox = document.getElementById('mistakes-review-box');
+            const mistakesList = document.getElementById('mistakes-list');
+            mistakesList.innerHTML = '';
+
+            if (mistakes.length > 0) {
+                mistakesBox.classList.remove('hidden');
+                mistakes.forEach(m => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-rose-50 border border-rose-200 rounded-2xl p-3 flex items-center justify-between font-bold text-sm sm:text-base';
+                    card.innerHTML = `
+                        <span dir="ltr" class="math-ltr text-lg font-black text-slate-800">${m.dividend} ÷ ${m.divisor} = <span class="text-emerald-600 underline">${m.answer}</span></span>
+                        <span class="text-xs text-rose-600 bg-white px-2.5 py-1 rounded-lg border border-rose-200">إجابتك: <span class="font-black">${m.userAnswer}</span></span>
+                    `;
+                    mistakesList.appendChild(card);
+                });
+            } else {
+                mistakesBox.classList.add('hidden');
+            }
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
