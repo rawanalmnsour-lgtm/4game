@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة المهارات الرقمية - الابتدائية 77</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .correct-anim {
+            animation: pulse-green 0.5s ease-in-out;
+        }
+        .wrong-anim {
+            animation: shake-red 0.5s ease-in-out;
+        }
+        @keyframes pulse-green {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        @keyframes shake-red {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Container -->
+    <div class="w-full max-w-2xl glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden my-6">
+        
+        <!-- Header / Logo Area -->
+        <div class="flex flex-col items-center mb-6 text-center border-b pb-4 border-gray-100">
+            <div class="flex items-center justify-between w-full mb-2">
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">الابتدائية ٧٧</span>
+                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">المملكة العربية السعودية - وزارة التعليم</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-teal-800 mt-2">اختبار المهارات الرقمية الممتع 💻✨</h1>
+            <p class="text-gray-500 text-sm mt-1">إعداد المعلمة: روان المنصور</p>
+        </div>
+
+        <!-- SCREEN 1: Start Screen -->
+        <div id="start-screen" class="space-y-6">
+            <div class="bg-gradient-to-r from-teal-500 to-emerald-500 p-6 rounded-2xl text-white text-center shadow-lg">
+                <i class="fas font-solid fa-graduation-cap text-5xl mb-3 animate-bounce"></i>
+                <h2 class="text-xl font-bold mb-2">أهلاً بكِ يا بطلة المستقبَل! 🌟</h2>
+                <p class="text-sm opacity-90">هل أنتِ مستعدة لاستعراض معلوماتكِ الرائعة في مادة المهارات الرقمية؟</p>
+            </div>
+
+            <form id="student-form" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2 text-right">اسم الطالبة الرائعة: <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <input type="text" id="student-name" required placeholder="أدخلي اسمكِ الثلاثي..." class="w-full px-4 py-3 pl-10 rounded-xl border-2 border-teal-100 focus:border-teal-500 focus:outline-none transition-colors text-right font-medium">
+                        <i class="fas fa-user absolute left-3 top-3.5 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2 text-right">الصف: <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <select id="student-class" required class="w-full px-4 py-3 pl-10 rounded-xl border-2 border-teal-100 focus:border-teal-500 focus:outline-none transition-colors text-right font-medium bg-white">
+                            <option value="رابع / 1">رابع / 1</option>
+                            <option value="رابع / 2">رابع / 2</option>
+                            <option value="رابع / 3">رابع / 3</option>
+                        </select>
+                        <i class="fas fa-users absolute left-3 top-3.5 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-lg flex items-center justify-center gap-2">
+                    <span>ابدأي التحدي الآن</span>
+                    <i class="fas fa-play"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- SCREEN 2: Quiz Screen -->
+        <div id="quiz-screen" class="hidden space-y-6">
+            <!-- Progress & Stats -->
+            <div class="flex items-center justify-between bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                <div class="text-right">
+                    <span class="text-xs text-gray-500 block">الطالبة:</span>
+                    <span id="display-student-name" class="font-bold text-teal-800 text-sm"></span>
+                </div>
+                <div class="text-center">
+                    <span class="text-xs text-gray-500 block">السؤال:</span>
+                    <span id="question-number" class="font-bold text-emerald-600 text-sm">1 / 12</span>
+                </div>
+                <div class="text-left">
+                    <span class="text-xs text-gray-500 block">النقاط الحالية:</span>
+                    <span id="current-score" class="font-bold text-amber-500 text-sm">0</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 h-2.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-gradient-to-r from-teal-500 to-emerald-500 h-2.5 transition-all duration-500" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="question-card" class="bg-white p-6 rounded-2xl border-2 border-teal-50 shadow-sm transition-all duration-300">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-teal-100 text-teal-800 text-xs font-bold px-2.5 py-1 rounded-full" id="question-type-badge">اختيار من متعدد</span>
+                    <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">الدرجة: <span id="question-marks">1</span></span>
+                </div>
+                
+                <h3 id="question-text" class="text-lg sm:text-xl font-bold text-gray-800 text-right leading-relaxed mb-6"></h3>
+
+                <!-- Options Box -->
+                <div id="options-container" class="space-y-3"></div>
+
+                <!-- Feedback Message -->
+                <div id="feedback-message" class="hidden mt-4 p-4 rounded-xl text-center font-bold transition-all"></div>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" class="hidden w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3.5 rounded-xl shadow-md transition-all duration-300 flex items-center justify-center gap-2">
+                <span>السؤال التالي</span>
+                <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+
+        <!-- SCREEN 3: Result Screen -->
+        <div id="result-screen" class="hidden text-center space-y-6">
+            <div class="relative inline-block">
+                <div id="result-icon-bg" class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-2 text-white text-4xl shadow-xl">
+                    <i id="result-icon" class="fas fa-trophy"></i>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-gray-800 mb-1" id="result-title">عمل رائع!</h2>
+                <p class="text-gray-600 text-sm" id="result-subtitle">لقد أكملتِ الاختبار بنجاح</p>
+            </div>
+
+            <!-- Score Box -->
+            <div class="bg-gradient-to-br from-teal-50 to-emerald-50 p-6 rounded-2xl border border-teal-100 space-y-3">
+                <p class="text-gray-700 font-bold">مجموع الدرجات للرائعة <span id="final-student-name" class="text-teal-700 underline"></span>:</p>
+                <div class="text-4xl font-extrabold text-emerald-600" id="final-score-text">0 / 12</div>
+                <div class="text-sm font-semibold text-gray-500" id="percentage-text">النسبة المئوية: 0%</div>
+            </div>
+
+            <!-- Audio Reinforcement Indicator -->
+            <div id="reinforcement-box" class="p-4 rounded-xl font-bold text-sm bg-amber-50 text-amber-800 border border-amber-200 flex items-center justify-center gap-2">
+                <i class="fas fa-volume-up text-amber-600 animate-pulse"></i>
+                <span id="voice-message-text">جاري تشغيل التعزيز الصوتي...</span>
+            </div>
+
+            <!-- Replay Button -->
+            <button onclick="location.reload()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2">
+                <i class="fas fa-redo"></i>
+                <span>إعادة الاختبار</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Quiz Data extracted from the Word document
+        const quizData = [
+            // Question 1
+            {
+                type: 'mcq',
+                question: 'جهاز يستخدم لكتابة النصوص والأرقام عند استخدام جهاز الحاسب:',
+                options: ['الماسح الضوئي', 'لوحة المفاتيح', 'الطابعة'],
+                correct: 1,
+                marks: 1
+            },
+            // Question 2
+            {
+                type: 'mcq',
+                question: 'يمكن أن يكون الملف عبارة عن:',
+                options: ['نص', 'صورة', 'جميع ما سبق'],
+                correct: 2,
+                marks: 1
+            },
+            // Question 3
+            {
+                type: 'mcq',
+                question: 'الوحدة التي تستخدمها أجهزة الحاسب لإظهار دقة النصوص والصور على الشاشة تسمى:',
+                options: ['البكسل', 'المتر', 'الكيلو'],
+                correct: 0,
+                marks: 1
+            },
+            // Question 4
+            {
+                type: 'mcq',
+                question: 'هو أحد أنواع الأجهزة الإلكترونية الذي يمكنه اتباع تعليمات محددة واتخاذ القرارات والقيام بالكثير من الأمور المفيدة:',
+                options: ['الحاسب', 'الماسح الضوئي', 'الطابعة'],
+                correct: 0,
+                marks: 1
+            },
+            // Question 5
+            {
+                type: 'mcq',
+                question: 'لإجراء أي تنسيق على النص يجب علينا أولاً:',
+                options: ['حذف النص', 'تحديد النص', 'لا نفعل شيء'],
+                correct: 1,
+                marks: 1
+            },
+            // Question 6
+            {
+                type: 'mcq',
+                question: 'النافذة الرئيسية التي تظهر عند تشغيل الحاسب تسمى:',
+                options: ['سطح المكتب', 'الطابعة', 'الصوت'],
+                correct: 0,
+                marks: 1
+            },
+            // Question 7 (TF 1)
+            {
+                type: 'tf',
+                question: 'يوجد في الحاسب آلة حاسبة.',
+                options: ['صواب', 'خطأ'],
+                correct: 0,
+                marks: 1
+            },
+            // Question 8 (TF 2)
+            {
+                type: 'tf',
+                question: 'يجب وضع يديك على لوحة المفاتيح بشكل صحيح أثناء الكتابة.',
+                options: ['صواب', 'خطأ'],
+                correct: 0,
+                marks: 1
+            },
+            // Question 9 (TF 3)
+            {
+                type: 'tf',
+                question: 'لا يمكن كتابة الأرقام باستخدام لوحة المفاتيح.',
+                options: ['صواب', 'خطأ'],
+                correct: 1,
+                marks: 1
+            },
+            // Question 10 (TF 4)
+            {
+                type: 'tf',
+                question: 'يتكون الحاسب المكتبي من مجموعة من الأجهزة المتصلة ببعضها.',
+                options: ['صواب', 'خطأ'],
+                correct: 0,
+                marks: 1
+            },
+            // Question 11 (TF 5)
+            {
+                type: 'tf',
+                question: 'يمكن طباعة النصوص والأرقام والصور باستخدام جهاز الطابعة.',
+                options: ['صواب', 'خطأ'],
+                correct: 0,
+                marks: 1
+            },
+            // Question 12 (TF 6)
+            {
+                type: 'tf',
+                question: 'لا يمكن تغيير خلفية سطح المكتب.',
+                options: ['صواب', 'خطأ'],
+                correct: 1,
+                marks: 1
+            }
+        ];
+
+        // App State
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let studentName = '';
+        let studentClass = '';
+        let answered = false;
+
+        // Web Audio API Sound Synthesizer
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                // Happy chord chime
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            } else if (type === 'wrong') {
+                // Sad tone
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(130.81, audioCtx.currentTime + 0.3);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'win') {
+                // Celebration sound
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const noteOsc = audioCtx.createOscillator();
+                    const noteGain = audioCtx.createGain();
+                    noteOsc.connect(noteGain);
+                    noteGain.connect(audioCtx.destination);
+                    noteOsc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.12);
+                    noteGain.gain.setValueAtTime(0.2, audioCtx.currentTime + idx * 0.12);
+                    noteGain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + idx * 0.12 + 0.3);
+                    noteOsc.start(audioCtx.currentTime + idx * 0.12);
+                    noteOsc.stop(audioCtx.currentTime + idx * 0.12 + 0.3);
+                });
+            }
+        }
+
+        // Voice Feedback using Web Speech API
+        function speakMessage(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Stop any ongoing speech
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ar-SA';
+                utterance.rate = 0.9;
+                utterance.pitch = 1.1;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // DOM Elements
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const studentForm = document.getElementById('student-form');
+        const displayStudentName = document.getElementById('display-student-name');
+        const questionNumber = document.getElementById('question-number');
+        const currentScoreEl = document.getElementById('current-score');
+        const progressBar = document.getElementById('progress-bar');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const questionTypeBadge = document.getElementById('question-type-badge');
+        const questionMarks = document.getElementById('question-marks');
+        const feedbackMessage = document.getElementById('feedback-message');
+        const nextBtn = document.getElementById('next-btn');
+
+        // Form Submit
+        studentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            studentName = document.getElementById('student-name').value.trim();
+            studentClass = document.getElementById('student-class').value;
+
+            if (studentName) {
+                displayStudentName.textContent = studentName;
+                startScreen.classList.add('hidden');
+                quizScreen.classList.remove('hidden');
+                loadQuestion();
+            }
+        });
+
+        // Load Question
+        function loadQuestion() {
+            answered = false;
+            feedbackMessage.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            optionsContainer.innerHTML = '';
+
+            const q = quizData[currentQuestionIndex];
+            questionText.textContent = q.question;
+            questionNumber.textContent = `${currentQuestionIndex + 1} / ${quizData.length}`;
+            questionMarks.textContent = q.marks;
+            
+            if (q.type === 'mcq') {
+                questionTypeBadge.textContent = 'اختيار من متعدد';
+            } else {
+                questionTypeBadge.textContent = 'صواب أم خطأ';
+            }
+
+            // Update Progress Bar
+            const progress = ((currentQuestionIndex) / quizData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            // Render Options
+            q.options.forEach((opt, idx) => {
+                const button = document.createElement('button');
+                button.className = 'w-full text-right p-4 rounded-xl border-2 border-gray-100 hover:border-teal-300 hover:bg-teal-50/50 transition-all font-semibold text-gray-700 flex items-center justify-between group';
+                button.onclick = () => selectOption(idx, button);
+                
+                button.innerHTML = `
+                    <span class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-teal-50 group-hover:bg-teal-200 text-teal-700 flex items-center justify-center text-sm font-bold transition-colors">${idx + 1}</span>
+                        <span>${opt}</span>
+                    </span>
+                    <i class="far fa-circle text-gray-300 group-hover:text-teal-500 transition-colors"></i>
+                `;
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        // Option Selection logic
+        function selectOption(selectedIndex, selectedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const q = quizData[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correct;
+            const allBtns = optionsContainer.querySelectorAll('button');
+
+            // Disable all buttons
+            allBtns.forEach(btn => btn.disabled = true);
+
+            if (isCorrect) {
+                score += q.marks;
+                currentScoreEl.textContent = score;
+                playSound('correct');
+
+                // Style selected button green
+                selectedBtn.className = 'w-full text-right p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-800 flex items-center justify-between correct-anim';
+                selectedBtn.querySelector('i').className = 'fas fa-check-circle text-emerald-600 text-xl';
+
+                // Feedback
+                feedbackMessage.textContent = 'إجابة صحيحة! أحسنتِ يا بطلة 🌟';
+                feedbackMessage.className = 'mt-4 p-4 rounded-xl text-center font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 block';
+            } else {
+                playSound('wrong');
+
+                // Style selected button red
+                selectedBtn.className = 'w-full text-right p-4 rounded-xl border-2 border-rose-500 bg-rose-50 font-bold text-rose-800 flex items-center justify-between wrong-anim';
+                selectedBtn.querySelector('i').className = 'fas fa-times-circle text-rose-600 text-xl';
+
+                // Highlight correct button in green
+                const correctBtn = allBtns[q.correct];
+                correctBtn.className = 'w-full text-right p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-800 flex items-center justify-between';
+                correctBtn.querySelector('i').className = 'fas fa-check-circle text-emerald-600 text-xl';
+
+                // Feedback
+                feedbackMessage.textContent = 'إجابة خاطئة! الإجابة الصحيحة محددة باللون الأخضر. 💡';
+                feedbackMessage.className = 'mt-4 p-4 rounded-xl text-center font-bold bg-rose-100 text-rose-800 border border-rose-200 block';
+            }
+
+            nextBtn.classList.remove('hidden');
+        }
+
+        // Next Button Event
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        // Show Final Results
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const totalMarks = quizData.reduce((acc, q) => acc + q.marks, 0);
+            const percentage = Math.round((score / totalMarks) * 100);
+
+            document.getElementById('final-student-name').textContent = studentName;
+            document.getElementById('final-score-text').textContent = `${score} / ${totalMarks}`;
+            document.getElementById('percentage-text').textContent = `النسبة المئوية: ${percentage}%`;
+
+            const iconBg = document.getElementById('result-icon-bg');
+            const icon = document.getElementById('result-icon');
+            const title = document.getElementById('result-title');
+            const subtitle = document.getElementById('result-subtitle');
+            const voiceText = document.getElementById('voice-message-text');
+
+            let voiceMsg = '';
+
+            if (percentage >= 90) {
+                playSound('win');
+                iconBg.className = 'w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-2 text-white text-4xl shadow-xl bg-gradient-to-tr from-amber-400 to-yellow-300';
+                icon.className = 'fas fa-trophy';
+                title.textContent = 'متازة ورائعة جداً! 🏆';
+                subtitle.textContent = 'أداء استثنائي وتفوق بارز في المهارات الرقمية!';
+                voiceMsg = `ما شاء الله يا ${studentName}! أداء متميز ونتيجة رائعة جداً، أهنيكِ يا بطلة المهارات الرقمية!`;
+            } else if (percentage >= 70) {
+                playSound('correct');
+                iconBg.className = 'w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-2 text-white text-4xl shadow-xl bg-gradient-to-tr from-teal-500 to-emerald-400';
+                icon.className = 'fas fa-star';
+                title.textContent = 'عمل ممتاز ومُشرِف! 🌟';
+                subtitle.textContent = 'اجتزتِ الاختبار بنجاح ومهارة عالية!';
+                voiceMsg = `أحسنتِ يا طالبتي الرائعة ${studentName}! نتيجة ممتازة، واصلي هذا الاجتهاد!`;
+            } else {
+                playSound('wrong');
+                iconBg.className = 'w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-2 text-white text-4xl shadow-xl bg-gradient-to-tr from-blue-400 to-indigo-400';
+                icon.className = 'fas fa-thumbs-up';
+                title.textContent = 'محاولة جيدة! 💪';
+                subtitle.textContent = 'يمكنكِ المراجعة وإعادة الاختبار لتحقيق درجة أفضل!';
+                voiceMsg = `محاولة جيدة يا ${studentName}، راجعي الدروس جيداً وحاولي مرة أخرى لتحصلي على الدرجة الكاملة!`;
+            }
+
+            voiceText.textContent = voiceMsg;
+            speakMessage(voiceMsg);
+        }
+    </script>
+</body>
+</html>
+
