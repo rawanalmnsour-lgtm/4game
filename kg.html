@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مغامرة أميرة التمهيدي - Numbers, Colors, Shapes & Letters</title>
+    <!-- خطوط عربية وإنجليزية واضحة ومناسبة للأطفال -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        fredoka: ['Fredoka', 'sans-serif'],
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 2.2s infinite',
+                        'pop': 'pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        'wiggle': 'wiggle 0.5s ease-in-out',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pop: {
+                            '0%': { transform: 'scale(0.85)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(-6deg)' },
+                            '75%': { transform: 'rotate(6deg)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 45%, #e0f2fe 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .en-text {
+            font-family: 'Fredoka', sans-serif;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        /* أزرار مبهجة ثلاثية الأبعاد مناسبة لأصابع الأطفال */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.16);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+        }
+
+        .option-card {
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 7px 0 #e2e8f0;
+        }
+        .option-card:hover:not(:disabled) {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 11px 0 #cbd5e1;
+        }
+        .option-card:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #cbd5e1;
+        }
+
+        .option-correct {
+            background-color: #22c55e !important;
+            border-color: #15803d !important;
+            color: #ffffff !important;
+            box-shadow: 0 7px 0 #15803d !important;
+            transform: scale(1.04);
+        }
+
+        .option-wrong {
+            background-color: #fb7185 !important;
+            border-color: #e11d48 !important;
+            color: #ffffff !important;
+            box-shadow: 0 7px 0 #e11d48 !important;
+        }
+
+        /* تنسيق شهادة التفوق للطباعة */
+        .certificate-bg {
+            background-image: radial-gradient(circle at 25px 25px, #fbcfe8 3px, transparent 0),
+                              radial-gradient(circle at 65px 65px, #ddd6fe 3px, transparent 0);
+            background-size: 90px 90px;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #certificate-card {
+                box-shadow: none !important;
+                border: 8px double #ec4899 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col justify-between">
+
+    <!-- خلفية زخرفية طفولية مبهجة -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 no-print">
+        <div class="absolute top-6 right-8 text-5xl opacity-30 animate-float">🦋</div>
+        <div class="absolute top-28 left-10 text-6xl opacity-25 animate-bounce-slow">🌈</div>
+        <div class="absolute bottom-16 right-12 text-6xl opacity-25 animate-float">🦄</div>
+        <div class="absolute bottom-24 left-12 text-5xl opacity-30 animate-bounce-slow">⭐</div>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <header class="relative z-10 w-full max-w-4xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between no-print">
+        <div class="flex items-center gap-2.5 bg-white/90 backdrop-blur px-4 py-2 rounded-2xl shadow-sm border-2 border-pink-200">
+            <span class="text-2xl sm:text-3xl">👑</span>
+            <div>
+                <h1 class="text-base sm:text-lg font-extrabold text-pink-600 leading-tight">مغامرة أميرة التمهيدي</h1>
+                <p class="text-xs text-slate-500 font-bold en-text">Numbers • Colors • Shapes • Letters</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- زر كتم/تشغيل الصوت والنطق -->
+            <button id="sound-toggle" onclick="toggleSound()" title="تشغيل / كتم الصوت والنطق"
+                class="bg-white/95 hover:bg-white border-2 border-purple-200 text-purple-700 px-3 py-2.5 rounded-2xl shadow-sm transition flex items-center gap-1.5 font-bold text-sm cursor-pointer">
+                <span id="sound-icon" class="text-xl">🔊</span>
+                <span id="sound-label" class="hidden sm:inline">الصوت والنطق يعمل</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- الحاوية الرئيسية -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-4">
+        <div class="w-full max-w-3xl">
+
+            <!-- ==================== 1. شاشة البداية ==================== -->
+            <section id="start-screen" class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-xl border-4 border-pink-300 text-center animate-pop">
+                <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-tr from-pink-400 via-purple-400 to-sky-400 text-5xl shadow-lg mb-4 animate-bounce-slow border-4 border-white">
+                    🎀
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-800 mb-2">
+                    أهلاً بكِ في عالم المرح والتعلّم!
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg font-bold max-w-xl mx-auto mb-6">
+                    هيا نلعب ونتعلم معاً <span class="text-pink-600 font-black">50 سؤالاً ممتعاً</span> باللغة الإنجليزية مع النطق الصوتي والصور الملونة!
+                </p>
+
+                <!-- بطاقات المجالات الأربعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto mb-7">
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3">
+                        <div class="text-3xl mb-1">🔢</div>
+                        <div class="text-sm font-black text-sky-800 en-text">Numbers</div>
+                        <div class="text-xs font-bold text-sky-600">الأرقام (1 - 10)</div>
+                    </div>
+                    <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-3">
+                        <div class="text-3xl mb-1">🎨</div>
+                        <div class="text-sm font-black text-pink-800 en-text">Colors</div>
+                        <div class="text-xs font-bold text-pink-600">الألوان الجميلة</div>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                        <div class="text-3xl mb-1">⭐</div>
+                        <div class="text-sm font-black text-amber-800 en-text">Shapes</div>
+                        <div class="text-xs font-bold text-amber-600">الأشكال الهندسية</div>
+                    </div>
+                    <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3">
+                        <div class="text-3xl mb-1">🔤</div>
+                        <div class="text-sm font-black text-purple-800 en-text">Letters</div>
+                        <div class="text-xs font-bold text-purple-600">الحروف (A - Z)</div>
+                    </div>
+                </div>
+
+                <!-- إدخال اسم الطالبة -->
+                <div class="max-w-md mx-auto mb-6 text-right">
+                    <label for="student-name" class="block text-sm sm:text-base font-extrabold text-slate-700 mb-2">
+                        🌸 اكتبي اسمكِ الجميل يا أميرتي الصغيرة:
+                    </label>
+                    <input type="text" id="student-name" maxlength="35" placeholder="مثال: ليان / جوري / سارة"
+                        class="w-full px-5 py-3.5 text-lg font-bold text-slate-800 bg-pink-50/50 border-3 border-pink-200 rounded-2xl focus:outline-none focus:border-pink-500 focus:bg-white transition shadow-inner text-center"
+                        onkeypress="if(event.key === 'Enter') startGame()">
+                    <p id="name-error" class="hidden text-rose-600 text-sm font-bold mt-2 text-center animate-wiggle">
+                        ⚠️ من فضلكِ اكتبي اسمكِ أولاً لنجهز لكِ التاج وشهادة التفوق!
+                    </p>
+                </div>
+
+                <button onclick="startGame()"
+                    class="btn-3d bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 hover:from-pink-600 hover:to-indigo-600 text-white text-xl sm:text-2xl font-black px-10 py-4 rounded-2xl cursor-pointer inline-flex items-center gap-3">
+                    <span>ابدئي المغامرة الآن</span>
+                    <span class="text-2xl">✨</span>
+                </button>
+            </section>
+
+            <!-- ==================== 2. شاشة اللعب ==================== -->
+            <section id="quiz-screen" class="hidden">
+                <!-- شريط الحالة العلوي -->
+                <div class="bg-white/95 backdrop-blur rounded-3xl p-4 sm:p-5 shadow-lg border-3 border-pink-200 mb-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <!-- الاسم واللقب -->
+                        <div class="flex items-center gap-2">
+                            <span class="bg-pink-100 text-pink-800 font-extrabold px-3 py-1 rounded-xl text-sm sm:text-base">
+                                👸 <span id="display-name">الأميرة</span>
+                            </span>
+                            <span id="badge-pill" class="bg-amber-100 text-amber-800 border border-amber-300 font-extrabold px-3 py-1 rounded-xl text-xs sm:text-sm transition-all">
+                                🌸 فراشة البدايات
+                            </span>
+                        </div>
+
+                        <!-- النجوم والنقاط -->
+                        <div class="flex items-center gap-2">
+                            <div class="bg-amber-50 border border-amber-200 px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold text-amber-700">
+                                ⭐ النجوم: <span id="score-count" class="en-text text-base">0</span> / <span class="en-text">50</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- عداد الأسئلة وشريط التقدم -->
+                    <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-600 mb-1.5">
+                        <span>السؤال <span id="current-q-num" class="text-pink-600 text-base en-text">1</span> من <span class="text-slate-800 en-text">50</span></span>
+                        <span id="category-tag" class="bg-purple-100 text-purple-700 px-2.5 py-0.5 rounded-lg text-xs font-black">🎨 الألوان</span>
+                    </div>
+                    <div class="w-full bg-slate-200 h-4 rounded-full overflow-hidden p-0.5">
+                        <div id="questions-progress-bar" class="bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 h-full rounded-full transition-all duration-500" style="width: 2%"></div>
+                    </div>
+                </div>
+
+                <!-- بطاقة السؤال التفاعلية -->
+                <div id="question-card" class="bg-white/95 backdrop-blur rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-purple-300 relative overflow-hidden">
+                    
+                    <!-- نص السؤال العربي والإنجليزي + زر إعادة الاستماع -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-4 bg-purple-50/80 border-2 border-purple-100 rounded-2xl p-3.5">
+                        <div class="text-center sm:text-right">
+                            <p id="question-ar" class="text-lg sm:text-xl font-black text-slate-800">ما اسم هذا اللون؟</p>
+                            <p id="question-en" class="en-text text-base sm:text-lg font-bold text-purple-700">What color is this?</p>
+                        </div>
+                        <button type="button" onclick="speakCurrentPrompt()"
+                            class="btn-3d bg-amber-400 hover:bg-amber-500 text-slate-900 font-black px-4 py-2.5 rounded-2xl text-sm sm:text-base inline-flex items-center gap-2 cursor-pointer shrink-0">
+                            <span class="text-xl">🗣️</span>
+                            <span>اسمعي السؤال</span>
+                        </button>
+                    </div>
+
+                    <!-- منطقة العرض البصري الكبير (رقم / لون / شكل / حرف وصورة) -->
+                    <div id="visual-stage" class="bg-gradient-to-b from-sky-50 via-white to-pink-50 border-3 border-sky-100 rounded-3xl py-6 px-4 mb-6 flex flex-col items-center justify-center min-h-[180px] sm:min-h-[210px] shadow-inner">
+                        <!-- يُحقن المحتوى البصري هنا برمجياً -->
+                    </div>
+
+                    <!-- الخيارات الأربعة الكبيرة والواضحة -->
+                    <div id="options-grid" class="grid grid-cols-2 gap-3 sm:gap-4 mb-4">
+                        <!-- يُحقن هنا 4 أزرار خيارات -->
+                    </div>
+
+                    <!-- شريط التشجيع والتغذية الراجعة -->
+                    <div id="feedback-box" class="hidden rounded-2xl p-4 text-center font-extrabold text-base sm:text-lg transition-all animate-pop">
+                        <p id="feedback-message"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 3. شاشة النتائج وشهادة التفوق ==================== -->
+            <section id="result-screen" class="hidden animate-pop">
+                <div id="certificate-card" class="bg-white certificate-bg rounded-3xl p-6 sm:p-10 shadow-2xl border-8 border-double border-pink-400 text-center relative">
+                    
+                    <div class="flex justify-center items-center gap-3 mb-3">
+                        <span class="text-3xl sm:text-4xl">👑</span>
+                        <span class="bg-pink-100 text-pink-800 border-2 border-pink-300 px-5 py-1.5 rounded-full text-sm sm:text-base font-black">
+                            شهادة أميرة اللغة الإنجليزية
+                        </span>
+                        <span class="text-3xl sm:text-4xl">👑</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-4xl font-black text-purple-800 mb-2">
+                        مغامرة الأرقام والألوان والأشكال والأحرف
+                    </h2>
+                    <p class="text-slate-600 font-bold text-sm sm:text-base mb-4">
+                        تُمنح هذه الشهادة بكل حب وفخر إلى النجمة الذكية:
+                    </p>
+
+                    <!-- اسم الطالبة -->
+                    <div class="inline-block bg-gradient-to-r from-pink-50 via-amber-50 to-pink-50 border-2 border-pink-300 rounded-2xl px-8 py-3 mb-4 shadow-sm">
+                        <span id="cert-student-name" class="text-2xl sm:text-4xl font-black text-pink-700">
+                            اسم الطالبة
+                        </span>
+                    </div>
+
+                    <!-- الوسام النهائي -->
+                    <div class="mb-6">
+                        <div id="final-medal" class="text-6xl sm:text-7xl mb-2">🏆</div>
+                        <h3 id="final-rank-title" class="text-xl sm:text-2xl font-black text-emerald-700">
+                            أميرة الإنجليزية المتألقة!
+                        </h3>
+                        <p id="final-encouragement" class="text-slate-600 font-bold text-sm sm:text-base mt-1 max-w-lg mx-auto">
+                            أنتِ رائعة جداً! لقد تعرّفتِ على الأرقام والألوان والأشكال والأحرف ببراعة.
+                        </p>
+                    </div>
+
+                    <!-- إحصائيات النتيجة -->
+                    <div class="grid grid-cols-3 gap-3 mb-6 text-center max-w-xl mx-auto">
+                        <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-3">
+                            <div class="text-xs font-bold text-pink-600 mb-1">النجوم المكتسبة</div>
+                            <div class="text-xl sm:text-2xl font-black text-pink-900 en-text"><span id="res-score">0</span> / 50</div>
+                        </div>
+                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+                            <div class="text-xs font-bold text-emerald-600 mb-1">نسبة الإتقان</div>
+                            <div class="text-xl sm:text-2xl font-black text-emerald-800 en-text" id="res-percent">0%</div>
+                        </div>
+                        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                            <div class="text-xs font-bold text-amber-600 mb-1">اللقب</div>
+                            <div class="text-sm sm:text-base font-black text-amber-800" id="res-badge">أميرة النجوم</div>
+                        </div>
+                    </div>
+
+                    <!-- تذييل الشهادة -->
+                    <div class="flex flex-wrap items-center justify-between text-xs sm:text-sm font-bold text-slate-500 border-t-2 border-dashed border-pink-200 pt-4 mb-6">
+                        <span>🌸 مرحلة التمهيدي (KG) • اللغة الإنجليزية</span>
+                        <span id="cert-date">📅 التاريخ: --/--/----</span>
+                    </div>
+
+                    <!-- أزرار التحكم -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 no-print">
+                        <button onclick="window.print()"
+                            class="btn-3d bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-black text-base sm:text-lg px-6 py-3.5 rounded-2xl cursor-pointer inline-flex items-center gap-2">
+                            <span>🖨️ طباعة الشهادة</span>
+                        </button>
+                        <button onclick="restartGame()"
+                            class="btn-3d bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-black text-base sm:text-lg px-6 py-3.5 rounded-2xl cursor-pointer inline-flex items-center gap-2">
+                            <span>🔄 العبِ مرة أخرى (50 سؤالاً)</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="relative z-10 text-center py-3 text-xs sm:text-sm font-bold text-slate-500 no-print">
+        تطبيق تعليمي تفاعلي ممتع لمرحلة التمهيدي 🎈
+    </footer>
+
+    <script>
+        /* ==================== قاعدة البيانات التعليمية لمرحلة التمهيدي ==================== */
+        const TOTAL_QUESTIONS = 50;
+
+        // 1. الأرقام من 1 إلى 10
+        const NUMBERS_DATA = [
+            { num: 1, word: "One", emoji: "🍎", count: 1 },
+            { num: 2, word: "Two", emoji: "🐥", count: 2 },
+            { num: 3, word: "Three", emoji: "🍓", count: 3 },
+            { num: 4, word: "Four", emoji: "🦋", count: 4 },
+            { num: 5, word: "Five", emoji: "⭐", count: 5 },
+            { num: 6, word: "Six", emoji: "🌸", count: 6 },
+            { num: 7, word: "Seven", emoji: "🎈", count: 7 },
+            { num: 8, word: "Eight", emoji: "🍬", count: 8 },
+            { num: 9, word: "Nine", emoji: "🐟", count: 9 },
+            { num: 10, word: "Ten", emoji: "❤️", count: 10 }
+        ];
+
+        // 2. الألوان الأساسية
+        const COLORS_DATA = [
+            { name: "Red", ar: "أحمر", hex: "#ef4444", border: "#b91c1c", emoji: "🍎" },
+            { name: "Blue", ar: "أزرق", hex: "#3b82f6", border: "#1d4ed8", emoji: "🐳" },
+            { name: "Yellow", ar: "أصفر", hex: "#facc15", border: "#ca8a04", emoji: "🌞" },
+            { name: "Green", ar: "أخضر", hex: "#22c55e", border: "#15803d", emoji: "🐸" },
+            { name: "Orange", ar: "برتقالي", hex: "#f97316", border: "#c2410c", emoji: "🍊" },
+            { name: "Purple", ar: "بنفسجي", hex: "#a855f7", border: "#7e22ce", emoji: "🍇" },
+            { name: "Pink", ar: "وردي", hex: "#ec4899", border: "#be185d", emoji: "🎀" },
+            { name: "Brown", ar: "بني", hex: "#92400e", border: "#78350f", emoji: "🧸" },
+            { name: "Black", ar: "أسود", hex: "#1e293b", border: "#0f172a", emoji: "🐧" },
+            { name: "White", ar: "أبيض", hex: "#ffffff", border: "#94a3b8", emoji: "⛄" }
+        ];
+
+        // 3. الأشكال الهندسية البسيطة مع رسم SVG واضح
+        const SHAPES_DATA = [
+            {
+                name: "Circle", ar: "دائرة", speak: "Circle",
+                svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-md"><circle cx="60" cy="60" r="48" fill="#ec4899" stroke="#be185d" stroke-width="6"/></svg>`
+            },
+            {
+                name: "Square", ar: "مربع", speak: "Square",
+                svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-md"><rect x="18" y="18" width="84" height="84" rx="10" fill="#3b82f6" stroke="#1d4ed8" stroke-width="6"/></svg>`
+            },
+            {
+                name: "Triangle", ar: "مثلث", speak: "Triangle",
+                svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-md"><polygon points="60,14 108,102 12,102" fill="#f59e0b" stroke="#b45309" stroke-width="6" stroke-linejoin="round"/></svg>`
+            },
+            {
+                name: "Star", ar: "نجمة", speak: "Star",
+                svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-md"><polygon points="60,10 74,43 110,47 83,71 91,106 60,88 29,106 37,71 10,47 46,43" fill="#eab308" stroke="#a16207" stroke-width="5" stroke-linejoin="round"/></svg>`
+            },
+            {
+                name: "Heart", ar: "قلب", speak: "Heart",
+                svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-md"><path d="M60 104 C20 76 10 48 26 28 C40 12 56 22 60 34 C64 22 80 12 94 28 C110 48 100 76 60 104 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="5"/></svg>`
+            },
+            {
+                name: "Rectangle", ar: "مستطيل", speak: "Rectangle",
+                svg: `<svg viewBox="0 0 140 100" class="w-36 h-24 sm:w-40 sm:h-28 drop-shadow-md"><rect x="10" y="18" width="120" height="64" rx="8" fill="#10b981" stroke="#047857" stroke-width="6"/></svg>`
+            },
+            {
+                name: "Oval", ar: "بيضاوي", speak: "Oval",
+                svg: `<svg viewBox="0 0 140 100" class="w-36 h-24 sm:w-40 sm:h-28 drop-shadow-md"><ellipse cx="70" cy="50" rx="56" ry="34" fill="#8b5cf6" stroke="#6d28d9" stroke-width="6"/></svg>`
+            },
+            {
+                name: "Diamond", ar: "معين", speak: "Diamond",
+                svg: `<svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-md"><polygon points="60,10 105,60 60,110 15,60" fill="#06b6d4" stroke="#0e7490" stroke-width="6" stroke-linejoin="round"/></svg>`
+            }
+        ];
+
+        // 4. الأحرف الإنجليزية (A - Z) مع كلمة وصورة لكل حرف
+        const LETTERS_DATA = [
+            { letter: "A", word: "Apple", emoji: "🍎" },
+            { letter: "B", word: "Ball", emoji: "⚽" },
+            { letter: "C", word: "Cat", emoji: "🐱" },
+            { letter: "D", word: "Duck", emoji: "🦆" },
+            { letter: "E", word: "Elephant", emoji: "🐘" },
+            { letter: "F", word: "Fish", emoji: "🐟" },
+            { letter: "G", word: "Grapes", emoji: "🍇" },
+            { letter: "H", word: "House", emoji: "🏠" },
+            { letter: "I", word: "Ice cream", emoji: "🍦" },
+            { letter: "J", word: "Juice", emoji: "🧃" },
+            { letter: "K", word: "Kite", emoji: "🪁" },
+            { letter: "L", word: "Lion", emoji: "🦁" },
+            { letter: "M", word: "Moon", emoji: "🌙" },
+            { letter: "N", word: "Nest", emoji: "🪺" },
+            { letter: "O", word: "Orange", emoji: "🍊" },
+            { letter: "P", word: "Panda", emoji: "🐼" },
+            { letter: "Q", word: "Queen", emoji: "👸" },
+            { letter: "R", word: "Rabbit", emoji: "🐰" },
+            { letter: "S", word: "Sun", emoji: "☀️" },
+            { letter: "T", word: "Tree", emoji: "🌳" },
+            { letter: "U", word: "Umbrella", emoji: "☂️" },
+            { letter: "V", word: "Van", emoji: "🚐" },
+            { letter: "W", word: "Whale", emoji: "🐳" },
+            { letter: "X", word: "Xylophone", emoji: "🎹" },
+            { letter: "Y", word: "Yo-yo", emoji: "🪀" },
+            { letter: "Z", word: "Zebra", emoji: "🦓" }
+        ];
+
+        /* ==================== المتغيرات العامة للعبة ==================== */
+        let studentName = "";
+        let questions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let isAnswered = false;
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        const PRAISE_MESSAGES = [
+            "أحسنتِ يا أميرتي! إجابة رائعة 🌟",
+            "ممتازة! أنتِ ذكية جداً 👑",
+            "رائع يا بطلة! استمري 👏",
+            "إجابة صحيحة! نجمة جديدة لكِ ⭐",
+            "مبدعة يا صغيرتي! 🎀"
+        ];
+
+        /* ==================== الصوت والنطق الإنجليزي ==================== */
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const label = document.getElementById('sound-label');
+            if (soundEnabled) {
+                icon.textContent = '🔊';
+                label.textContent = 'الصوت والنطق يعمل';
+                initAudio();
+                playTone(587.33, 'sine', 0.12, 0.15);
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'الصوت مكتوم';
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            }
+        }
+
+        // نطق الكلمة أو السؤال باللغة الإنجليزية بصوت واضح وهادئ للأطفال
+        function speakEnglish(text) {
+            if (!soundEnabled) return;
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'en-US';
+                    utterance.rate = 0.85; // سرعة هادئة تناسب مرحلة التمهيدي
+                    utterance.pitch = 1.15; // نبرة ودودة
+                    window.speechSynthesis.speak(utterance);
+                }
+            } catch (e) {
+                // تجاهل في حال عدم دعم المتصفح
+            }
+        }
+
+        function speakCurrentPrompt() {
+            const q = questions[currentIndex];
+            if (q && q.speakText) {
+                speakEnglish(q.speakText);
+            }
+        }
+
+        function playTone(freq, type, duration, volume = 0.2, delay = 0) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {}
+        }
+
+        function playSuccessSound() {
+            playTone(523.25, 'triangle', 0.15, 0.22, 0);
+            playTone(659.25, 'triangle', 0.15, 0.22, 0.09);
+            playTone(783.99, 'triangle', 0.25, 0.25, 0.18);
+        }
+
+        function playGentleWrongSound() {
+            playTone(330, 'sine', 0.2, 0.16, 0);
+            playTone(293.66, 'sine', 0.25, 0.16, 0.15);
+        }
+
+        function playCelebrationSound() {
+            const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+            const delays = [0, 0.12, 0.24, 0.36, 0.55, 0.70];
+            notes.forEach((n, idx) => playTone(n, 'triangle', 0.28, 0.25, delays[idx]));
+        }
+
+        /* ==================== بناء ٥٠ سؤالاً متنوعاً لمرحلة التمهيدي ==================== */
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function pickRandomDistractors(pool, correctVal, count = 3) {
+            const others = shuffle(pool.filter(x => x !== correctVal));
+            return others.slice(0, count);
+        }
+
+        function generateKGQuestions() {
+            const pool = [];
+
+            // 1) أسئلة الأرقام (13 سؤالاً): عدّ العناصر أو معرفة اسم الرقم
+            NUMBERS_DATA.forEach(item => {
+                // سؤال عد العناصر
+                const distractors = pickRandomDistractors(NUMBERS_DATA.map(n => n.num), item.num, 3);
+                const opts = shuffle([item.num, ...distractors]).map(n => {
+                    const found = NUMBERS_DATA.find(x => x.num === n);
+                    return { label: `${found.num}`, subLabel: found.word, value: found.num };
+                });
+
+                pool.push({
+                    category: "🔢 الأرقام • Numbers",
+                    categoryClass: "bg-sky-100 text-sky-700",
+                    questionAr: "كم عدد العناصر التي في الصورة؟",
+                    questionEn: "How many items do you see?",
+                    speakText: `How many? ${item.word}`,
+                    visualHTML: `
+                        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 max-w-md mx-auto text-4xl sm:text-5xl">
+                            ${Array(item.count).fill(`<span class="animate-pop">${item.emoji}</span>`).join('')}
+                        </div>
+                    `,
+                    answer: item.num,
+                    answerDisplay: `${item.num} (${item.word})`,
+                    options: opts
+                });
+            });
+
+            // إضافة 3 أسئلة إضافية لمطابقة الرقم الكبير مع اسمه
+            shuffle(NUMBERS_DATA).slice(0, 3).forEach(item => {
+                const distractors = pickRandomDistractors(NUMBERS_DATA.map(n => n.word), item.word, 3);
+                const opts = shuffle([item.word, ...distractors]).map(w => ({
+                    label: w, subLabel: "", value: w
+                }));
+                pool.push({
+                    category: "🔢 الأرقام • Numbers",
+                    categoryClass: "bg-sky-100 text-sky-700",
+                    questionAr: "ما اسم هذا الرقم بالإنجليزية؟",
+                    questionEn: "What is this number?",
+                    speakText: `What number is this? ${item.word}`,
+                    visualHTML: `<div class="en-text text-7xl sm:text-8xl font-black text-sky-600 drop-shadow-sm">${item.num}</div>`,
+                    answer: item.word,
+                    answerDisplay: `${item.num} = ${item.word}`,
+                    options: opts
+                });
+            });
+
+            // 2) أسئلة الألوان (12 سؤالاً)
+            COLORS_DATA.forEach(col => {
+                const distractors = pickRandomDistractors(COLORS_DATA.map(c => c.name), col.name, 3);
+                const opts = shuffle([col.name, ...distractors]).map(name => {
+                    const cObj = COLORS_DATA.find(x => x.name === name);
+                    return { label: cObj.name, subLabel: cObj.ar, value: cObj.name, colorDot: cObj.hex };
+                });
+
+                pool.push({
+                    category: "🎨 الألوان • Colors",
+                    categoryClass: "bg-pink-100 text-pink-700",
+                    questionAr: "ما اسم هذا اللون بالإنجليزية؟",
+                    questionEn: "What color is this?",
+                    speakText: `What color is this? ${col.name}`,
+                    visualHTML: `
+                        <div class="flex flex-col items-center gap-2">
+                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full shadow-lg flex items-center justify-center text-5xl transition-transform hover:scale-105"
+                                 style="background-color: ${col.hex}; border: 6px solid ${col.border};">
+                                ${col.emoji}
+                            </div>
+                        </div>
+                    `,
+                    answer: col.name,
+                    answerDisplay: `${col.name} (${col.ar})`,
+                    options: opts
+                });
+            });
+
+            // إضافة سؤالين إضافيين للألوان
+            shuffle(COLORS_DATA).slice(0, 2).forEach(col => {
+                const distractors = pickRandomDistractors(COLORS_DATA.map(c => c.name), col.name, 3);
+                const opts = shuffle([col.name, ...distractors]).map(name => {
+                    const cObj = COLORS_DATA.find(x => x.name === name);
+                    return { label: cObj.name, subLabel: "", value: cObj.name, colorDot: cObj.hex };
+                });
+                pool.push({
+                    category: "🎨 الألوان • Colors",
+                    categoryClass: "bg-pink-100 text-pink-700",
+                    questionAr: `اختاري اللون (${col.ar}) بالإنجليزية:`,
+                    questionEn: `Find the color: ${col.name}`,
+                    speakText: col.name,
+                    visualHTML: `
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl shadow-lg"
+                             style="background-color: ${col.hex}; border: 6px solid ${col.border};"></div>
+                    `,
+                    answer: col.name,
+                    answerDisplay: `${col.name} (${col.ar})`,
+                    options: opts
+                });
+            });
+
+            // 3) أسئلة الأشكال الهندسية (11 سؤالاً)
+            SHAPES_DATA.forEach(shp => {
+                const distractors = pickRandomDistractors(SHAPES_DATA.map(s => s.name), shp.name, 3);
+                const opts = shuffle([shp.name, ...distractors]).map(name => {
+                    const sObj = SHAPES_DATA.find(x => x.name === name);
+                    return { label: sObj.name, subLabel: sObj.ar, value: sObj.name };
+                });
+
+                pool.push({
+                    category: "⭐ الأشكال • Shapes",
+                    categoryClass: "bg-amber-100 text-amber-800",
+                    questionAr: "ما اسم هذا الشكل بالإنجليزية؟",
+                    questionEn: "What shape is this?",
+                    speakText: `What shape is this? ${shp.speak}`,
+                    visualHTML: shp.svg,
+                    answer: shp.name,
+                    answerDisplay: `${shp.name} (${shp.ar})`,
+                    options: opts
+                });
+            });
+
+            shuffle(SHAPES_DATA).slice(0, 3).forEach(shp => {
+                const distractors = pickRandomDistractors(SHAPES_DATA.map(s => s.name), shp.name, 3);
+                const opts = shuffle([shp.name, ...distractors]).map(name => {
+                    const sObj = SHAPES_DATA.find(x => x.name === name);
+                    return { label: sObj.name, subLabel: sObj.ar, value: sObj.name };
+                });
+                pool.push({
+                    category: "⭐ الأشكال • Shapes",
+                    categoryClass: "bg-amber-100 text-amber-800",
+                    questionAr: `تعرّفي على شكل (${shp.ar}) بالإنجليزية:`,
+                    questionEn: `Name this shape:`,
+                    speakText: shp.speak,
+                    visualHTML: shp.svg,
+                    answer: shp.name,
+                    answerDisplay: `${shp.name} (${shp.ar})`,
+                    options: opts
+                });
+            });
+
+            // 4) أسئلة الأحرف الإنجليزية (14 سؤالاً)
+            shuffle(LETTERS_DATA).slice(0, 14).forEach((lt, idx) => {
+                const distractors = pickRandomDistractors(LETTERS_DATA.map(l => l.letter), lt.letter, 3);
+                const opts = shuffle([lt.letter, ...distractors]).map(ch => ({
+                    label: `${ch} ${ch.toLowerCase()}`,
+                    subLabel: "",
+                    value: ch
+                }));
+
+                // تنويع بين عرض الصورة لمعرفة الحرف الأول، أو عرض الحرف الكبير لمطابقته
+                if (idx % 2 === 0) {
+                    pool.push({
+                        category: "🔤 الأحرف • Letters",
+                        categoryClass: "bg-purple-100 text-purple-700",
+                        questionAr: "بأي حرف تبدأ هذه الصورة؟",
+                        questionEn: `${lt.letter} is for ${lt.word}`,
+                        speakText: `${lt.letter} is for ${lt.word}`,
+                        visualHTML: `
+                            <div class="flex flex-col items-center">
+                                <div class="text-7xl sm:text-8xl mb-2 drop-shadow-sm">${lt.emoji}</div>
+                                <div class="en-text text-2xl sm:text-3xl font-black text-purple-700 bg-white px-4 py-1 rounded-2xl border-2 border-purple-200">
+                                    _${lt.word.slice(1)}
+                                </div>
+                            </div>
+                        `,
+                        answer: lt.letter,
+                        answerDisplay: `${lt.letter} - ${lt.word}`,
+                        options: opts
+                    });
+                } else {
+                    pool.push({
+                        category: "🔤 الأحرف • Letters",
+                        categoryClass: "bg-purple-100 text-purple-700",
+                        questionAr: "اختاري الحرف المطابق للحرف الظاهر:",
+                        questionEn: `Find the letter ${lt.letter}`,
+                        speakText: `Letter ${lt.letter}, ${lt.word}`,
+                        visualHTML: `
+                            <div class="flex items-center gap-4">
+                                <div class="en-text text-7xl sm:text-8xl font-black text-pink-600 bg-white w-28 h-28 sm:w-32 sm:h-32 rounded-3xl border-4 border-pink-200 flex items-center justify-center shadow-md">
+                                    ${lt.letter}
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-5xl sm:text-6xl mb-1">${lt.emoji}</div>
+                                    <div class="en-text text-xl font-bold text-slate-600">${lt.word}</div>
+                                </div>
+                            </div>
+                        `,
+                        answer: lt.letter,
+                        answerDisplay: `${lt.letter} (${lt.word})`,
+                        options: opts
+                    });
+                }
+            });
+
+            // خلط الـ 50 سؤالاً عشوائياً
+            return shuffle(pool).slice(0, TOTAL_QUESTIONS);
+        }
+
+        /* ==================== بدء اللعبة والتنقل بين الأسئلة ==================== */
+        function startGame() {
+            const nameInput = document.getElementById('student-name');
+            const nameError = document.getElementById('name-error');
+            const trimmedName = nameInput.value.trim();
+
+            if (!trimmedName) {
+                nameError.classList.remove('hidden');
+                nameInput.focus();
+                return;
+            }
+
+            nameError.classList.add('hidden');
+            studentName = trimmedName;
+            initAudio();
+
+            questions = generateKGQuestions();
+            currentIndex = 0;
+            score = 0;
+
+            document.getElementById('display-name').textContent = studentName;
+            document.getElementById('score-count').textContent = '0';
+            updateBadge();
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            loadQuestion();
+        }
+
+        function restartGame() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = questions[currentIndex];
+            const qNum = currentIndex + 1;
+
+            document.getElementById('current-q-num').textContent = qNum;
+            document.getElementById('questions-progress-bar').style.width = `${(qNum / TOTAL_QUESTIONS) * 100}%`;
+
+            const catTag = document.getElementById('category-tag');
+            catTag.textContent = q.category;
+            catTag.className = `${q.categoryClass} px-3 py-1 rounded-xl text-xs sm:text-sm font-black`;
+
+            document.getElementById('question-ar').textContent = q.questionAr;
+            document.getElementById('question-en').textContent = q.questionEn;
+            document.getElementById('visual-stage').innerHTML = q.visualHTML;
+
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.classList.add('hidden');
+
+            // بناء أزرار الخيارات الأربعة
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-card bg-white hover:bg-pink-50 border-3 border-slate-200 rounded-2xl py-3.5 sm:py-4 px-3 flex flex-col items-center justify-center cursor-pointer';
+                btn.dataset.value = String(opt.value);
+
+                const dotHTML = opt.colorDot
+                    ? `<span class="inline-block w-5 h-5 rounded-full border border-slate-400 mr-2 align-middle" style="background-color:${opt.colorDot}"></span>`
+                    : '';
+
+                btn.innerHTML = `
+                    <span class="en-text text-2xl sm:text-3xl font-black text-slate-800 flex items-center justify-center">
+                        ${dotHTML}${opt.label}
+                    </span>
+                    ${opt.subLabel ? `<span class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5">${opt.subLabel}</span>` : ''}
+                `;
+
+                btn.onclick = () => handleAnswer(opt.value, btn);
+                optionsGrid.appendChild(btn);
+            });
+
+            // نطق السؤال تلقائياً بصوت لطيف
+            setTimeout(() => speakCurrentPrompt(), 250);
+        }
+
+        function handleAnswer(selectedValue, clickedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = questions[currentIndex];
+            const isCorrect = (String(selectedValue) === String(q.answer));
+            const allButtons = document.querySelectorAll('#options-grid button');
+
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.dataset.value === String(q.answer)) {
+                    btn.classList.add('option-correct');
+                    // تغيير لون النص الفرعي للأبيض عند التمييز
+                    const sub = btn.querySelector('span:nth-child(2)');
+                    if (sub) sub.classList.replace('text-slate-500', 'text-white');
+                }
+            });
+
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackMsg = document.getElementById('feedback-message');
+            feedbackBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('score-count').textContent = score;
+                updateBadge();
+
+                feedbackBox.className = 'rounded-2xl p-4 text-center font-extrabold text-base sm:text-lg bg-emerald-100 border-2 border-emerald-400 text-emerald-800 animate-pop';
+                const praise = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+                feedbackMsg.textContent = praise;
+                playSuccessSound();
+                speakEnglish(`Great job! ${q.answer}`);
+            } else {
+                clickedBtn.classList.add('option-wrong');
+                feedbackBox.className = 'rounded-2xl p-4 text-center font-extrabold text-base sm:text-lg bg-amber-100 border-2 border-amber-400 text-amber-900 animate-wiggle';
+                feedbackMsg.innerHTML = `💡 محاولة جميلة يا أميرتي! الإجابة الصحيحة هي: <span class="en-text inline-block bg-emerald-600 text-white px-3 py-0.5 rounded-xl mx-1">${q.answerDisplay}</span>`;
+                playGentleWrongSound();
+                speakEnglish(`It is ${q.answer}`);
+            }
+
+            setTimeout(() => {
+                currentIndex++;
+                if (currentIndex < TOTAL_QUESTIONS) {
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }, isCorrect ? 1500 : 2300);
+        }
+
+        function getBadgeInfo() {
+            if (score >= 40) return { text: '👑 أميرة الإنجليزية', cls: 'bg-purple-100 text-purple-800 border border-purple-300 font-extrabold px-3 py-1 rounded-xl text-xs sm:text-sm' };
+            if (score >= 25) return { text: '🦄 نجمة متألقة', cls: 'bg-pink-100 text-pink-800 border border-pink-300 font-extrabold px-3 py-1 rounded-xl text-xs sm:text-sm' };
+            if (score >= 10) return { text: '🌈 زهرة ذكية', cls: 'bg-sky-100 text-sky-800 border border-sky-300 font-extrabold px-3 py-1 rounded-xl text-xs sm:text-sm' };
+            return { text: '🌸 فراشة البدايات', cls: 'bg-amber-100 text-amber-800 border border-amber-300 font-extrabold px-3 py-1 rounded-xl text-xs sm:text-sm' };
+        }
+
+        function updateBadge() {
+            const pill = document.getElementById('badge-pill');
+            const info = getBadgeInfo();
+            pill.textContent = info.text;
+            pill.className = info.cls;
+        }
+
+        function showResults() {
+            playCelebrationSound();
+            speakEnglish(`Congratulations ${studentName}! You are amazing!`);
+
+            const percentage = Math.round((score / TOTAL_QUESTIONS) * 100);
+            const badge = getBadgeInfo();
+
+            document.getElementById('cert-student-name').textContent = studentName;
+            document.getElementById('res-score').textContent = score;
+            document.getElementById('res-percent').textContent = percentage + '%';
+            document.getElementById('res-badge').textContent = badge.text;
+
+            const today = new Date();
+            document.getElementById('cert-date').textContent = `📅 التاريخ: ${today.toLocaleDateString('en-GB')}`;
+
+            const rankEl = document.getElementById('final-rank-title');
+            const encEl = document.getElementById('final-encouragement');
+            const medalEl = document.getElementById('final-medal');
+
+            if (percentage >= 85) {
+                medalEl.textContent = '👑';
+                rankEl.textContent = 'أميرة اللغة الإنجليزية بامتياز!';
+                encEl.textContent = 'ما شاء الله! أداء مدهش ورائع في الأرقام والألوان والأشكال والأحرف.';
+            } else if (percentage >= 60) {
+                medalEl.textContent = '🌟';
+                rankEl.textContent = 'نجمة التمهيدي المبدعة!';
+                encEl.textContent = 'أحسنتِ يا صغيرتي! تعلّمتِ الكثير من الكلمات الإنجليزية الجميلة.';
+            } else {
+                medalEl.textContent = '🎀';
+                rankEl.textContent = 'فراشة التعلّم الجميلة!';
+                encEl.textContent = 'بداية رائعة وممتعة! العبِ مرة أخرى لتجمعي نجوماً أكثر.';
+            }
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
